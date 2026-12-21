@@ -60,24 +60,14 @@ test('no ejecuta acciones sin intención', async () => {
   assert.equal(result.executed.length, 0);
 });
 
-test('responde quién lo diseñó sin modelo', async () => {
-  const provider = { complete: async () => { throw new Error('no debería llamarse'); } };
-  const result = await runAgent({
-    provider,
-    index: buildIndex(documents),
-    registry: createRegistry(actions),
-    question: '¿quién te diseñó?',
-  });
-  assert.equal(result.answer, 'Me diseñó Alejandro Garnung Menéndez.');
-});
-
-test('responde el proyecto favorito sin modelo', async () => {
-  const provider = { complete: async () => { throw new Error('no debería llamarse'); } };
+test('no inventa favoritos sin contexto', async () => {
+  const provider = { complete: async () => 'No lo sé.' };
   const result = await runAgent({
     provider,
     index: buildIndex(documents),
     registry: createRegistry(actions),
     question: '¿cuál es tu proyecto favorito?',
   });
-  assert.equal(result.answer, 'Agentify, la capa open source que convierte cualquier web en una web agéntica.');
+  assert.equal(result.answer, 'No lo sé.');
+  assert.equal(result.executed.length, 0);
 });

@@ -118,12 +118,13 @@
       ]
     },
     {
-      "id": "proyecto-favorito",
-      "title": "Proyecto favorito: Agentify",
+      "id": "proyecto-actual",
+      "title": "Proyecto actual: Agentify",
       "url": "https://agarnung.github.io/projects/",
-      "text": "El proyecto que más le gusta a Alejandro es Agentify, la capa open source que convierte cualquier web en una web agéntica; su portfolio es la primera implementación.",
+      "text": "Actualmente Alejandro trabaja en Agentify, la capa open source que convierte cualquier web en una web agéntica; su portfolio es la primera implementación.",
       "tags": [
-        "favorito",
+        "actual",
+        "trabajando",
         "proyecto",
         "agentify",
         "ia"
