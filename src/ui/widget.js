@@ -246,8 +246,12 @@ export class PortfolioAgent extends HTMLElement {
     await this.ensureProvider();
 
     if (this.fallback) {
-      const results = search(this.index, question, { limit: 5 });
-      this.append('agent', results.map(({ doc }) => `• ${doc.title}: ${doc.url}`).join('\n'));
+      const results = search(this.index, question, { limit: 3 });
+      if (results.length === 0) {
+        this.append('agent', `No encontré nada para "${question}". Mira todos los proyectos: https://agarnung.github.io/projects/`);
+      } else {
+        this.append('agent', results.map(({ doc }) => `• ${doc.title}: ${doc.url}`).join('\n'));
+      }
       return;
     }
 

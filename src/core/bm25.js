@@ -63,6 +63,5 @@ export function search(index, query, { limit = 5, k1 = 1.5, b = 0.75 } = {}) {
     .slice(0, limit)
     .map(([id, score]) => ({ doc: docs.get(id), score }));
 
-  if (ranked.length > 0) return ranked;
-  return [...docs.values()].slice(0, limit).map((doc) => ({ doc, score: 0 }));
+  return ranked;
 }

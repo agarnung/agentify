@@ -17,9 +17,9 @@ test('recupera el documento relevante', () => {
   assert.equal(first.doc.id, 'b');
 });
 
-test('sin coincidencias devuelve documentos', () => {
+test('sin coincidencias no inventa documentos', () => {
   const index = buildIndex(documents);
-  assert.ok(search(index, 'zzz').length > 0);
+  assert.equal(search(index, 'zzz').length, 0);
 });
 
 test('rechaza ids duplicados', () => {
