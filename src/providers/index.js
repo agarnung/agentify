@@ -19,8 +19,7 @@ export async function createProvider(kind, options = {}) {
   }
 
   if (kind === 'byok') {
-    const { BYOKProvider } = await import('./byok.js');
-    return new BYOKProvider(options);
+    throw new Error('BYOK solo existe en la rama concurso');
   }
 
   throw new Error(`Proveedor no soportado: ${kind}`);

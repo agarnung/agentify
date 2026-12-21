@@ -45,11 +45,9 @@ const TEMPLATE = `
         <option value="auto">auto</option>
         <option value="webllm">WebGPU</option>
         <option value="wllama">WASM</option>
-        <option value="byok">API (clave)</option>
       </select>
     </label>
     <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="26" /></label>
-    <label class="byok hidden">Clave <input type="password" data-key aria-label="Clave del visitante" placeholder="clave del visitante" /></label>
   </div>
 </div>
 `;
@@ -67,7 +65,6 @@ export class PortfolioAgent extends HTMLElement {
     this.send = root.querySelector('[data-send]');
     this.providerSelect = root.querySelector('[data-provider]');
     this.modelInput = root.querySelector('[data-model]');
-    this.keyInput = root.querySelector('[data-key]');
     this.avatarEl = root.querySelector('[data-avatar]');
     this.provider = null;
     this.fallback = false;
@@ -86,9 +83,6 @@ export class PortfolioAgent extends HTMLElement {
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
       this.ask(this.input.value.trim());
-    });
-    this.providerSelect.addEventListener('change', () => {
-      root.querySelector('.byok').classList.toggle('hidden', this.providerSelect.value !== 'byok');
     });
   }
 
@@ -147,16 +141,15 @@ export class PortfolioAgent extends HTMLElement {
     if (this.provider || this.fallback) return;
     const selected = this.providerSelect.value;
     const kind = selected === 'auto' ? detect() : selected;
-    this.status.textContent = kind === 'byok' ? 'conectando…' : 'cargando modelo local…';
+    this.status.textContent = 'cargando modelo local…';
     try {
       this.provider = await createProvider(kind, {
         model: this.modelInput.value.trim(),
-        apiKey: this.keyInput.value.trim(),
         onProgress: (progress) => {
           this.status.textContent = progress?.text ?? 'cargando…';
         },
       });
-      this.status.textContent = kind === 'byok' ? 'API del visitante' : 'modelo local listo';
+      this.status.textContent = 'modelo local listo';
     } catch {
       this.fallback = true;
       this.status.textContent = 'sin agente local: buscador estático';
