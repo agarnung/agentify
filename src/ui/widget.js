@@ -66,7 +66,7 @@ const TEMPLATE = `
           <option value="wllama">WASM</option>
         </select>
       </label>
-      <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="24" /></label>
+      <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC" size="24" /></label>
     </div>
   </details>
 </section>
@@ -248,10 +248,9 @@ export class PortfolioAgent extends HTMLElement {
     if (this.fallback) {
       this.append(
         'agent',
-        'No pude cargar el modelo local en este navegador. Puedes seguir a mano:\n' +
+        'No pude cargar el agente local en este navegador. Puedes navegar a mano:\n' +
         '• Proyectos: https://agarnung.github.io/projects/\n' +
-        '• Sobre mí: https://agarnung.github.io/about/\n' +
-        'Para el agente, prueba Chrome o Edge con WebGPU.',
+        '• Sobre mí: https://agarnung.github.io/about/',
       );
       return;
     }
