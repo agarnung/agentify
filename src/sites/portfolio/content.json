@@ -1,133 +1,1148 @@
 {
   "site": "portfolio",
   "origin": "https://agarnung.github.io",
+  "generatedAt": "2026-12-21",
   "documents": [
     {
-      "id": "web-riddler",
-      "title": "web-riddler",
-      "url": "https://agarnung.github.io/projects/web-riddler.html",
-      "text": "Juego web diario de acertijos en español e inglés, con 366 acertijos, pista y solución. Desplegado en Vercel.",
+      "id": "project-3D-scanner-simulator",
+      "title": "3D Scanner Simulator",
+      "url": "https://agarnung.github.io/projects/3D-scanner-simulator.html",
+      "text": "A generic 3D triangulation laser scanner simulator.",
       "tags": [
-        "juego",
-        "web",
-        "acertijos",
-        "llm"
+        "proyecto",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Shell",
+        "Python",
+        "Dockerfile"
       ]
     },
     {
-      "id": "agentic-riddler",
+      "id": "project-ABAsic-clock",
+      "title": "ABAsic Clock",
+      "url": "https://agarnung.github.io/projects/ABAsic-clock.html",
+      "text": "A basic nice desktop clock.",
+      "tags": [
+        "proyecto",
+        "C#",
+        ".NET"
+      ]
+    },
+    {
+      "id": "project-ABAsic-music-player",
+      "title": "ABAsic Music Player",
+      "url": "https://agarnung.github.io/projects/ABAsic-music-player.html",
+      "text": "A basic nice music player.",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ]
+    },
+    {
+      "id": "project-FrAM-Motion-Magnification",
+      "title": "FrAM Motion Magnification",
+      "url": "https://agarnung.github.io/projects/FrAM-Motion-Magnification.html",
+      "text": "Fractional-Order Adaptive Motion Magnification: phase-reliability weighting for noise-constrained video amplification.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "TeX"
+      ]
+    },
+    {
+      "id": "project-IRPF-declaration",
+      "title": "IRPF Declaration",
+      "url": "https://agarnung.github.io/projects/IRPF-declaration.html",
+      "text": "Informe IBKR => Declaración IRPF de PyG realizadas, dividendos y demás.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "IBKR",
+        "Hacienda"
+      ]
+    },
+    {
+      "id": "project-Live-Video-Magnification-Python",
+      "title": "Live Video Magnification Python",
+      "url": "https://agarnung.github.io/projects/Live-Video-Magnification-Python.html",
+      "text": "Real-time Eulerian video magnification: amplify subtle motion and color from webcam or video.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "OpenCV"
+      ]
+    },
+    {
+      "id": "project-YOLOFakeImagesDetection",
+      "title": "YOLOFakeImagesDetection",
+      "url": "https://agarnung.github.io/projects/YOLOFakeImagesDetection.html",
+      "text": "YOLO-based image manipulation detection system",
+      "tags": [
+        "proyecto",
+        "Python",
+        "Jupyter"
+      ]
+    },
+    {
+      "id": "project-agarnung.github.io",
+      "title": "agarnung.github.io",
+      "url": "https://agarnung.github.io/projects/agarnung.github.io.html",
+      "text": "My portfolio. This same webpage. Meta-Internet stuff",
+      "tags": [
+        "proyecto",
+        "HTML",
+        "SCSS",
+        "CSS"
+      ]
+    },
+    {
+      "id": "project-agentic-riddler",
       "title": "Agentic Riddler",
       "url": "https://agarnung.github.io/projects/agentic-riddler.html",
-      "text": "Versión agéntica del juego de acertijos, con agentes que generan y validan preguntas.",
+      "text": "An agentic web version of web-riddler: public agent network, browser runtime and UI.",
       "tags": [
-        "juego",
-        "agentes",
-        "web"
+        "proyecto",
+        "Agents",
+        "Web",
+        "LLM"
       ]
     },
     {
-      "id": "irpf-declaration",
-      "title": "Declaración IRPF",
-      "url": "https://agarnung.github.io/projects/irpf-declaration.html",
-      "text": "Herramienta para preparar la declaración de la renta española a partir de operaciones de bolsa, con FIFO y tipos del BCE.",
+      "id": "project-asciimage",
+      "title": "asciimage",
+      "url": "https://agarnung.github.io/projects/asciimage.html",
+      "text": "A Python program to convert images into ASCII representations, and viceversa",
       "tags": [
-        "irpf",
-        "impuestos",
-        "finanzas"
+        "proyecto",
+        "Python"
       ]
     },
     {
-      "id": "vocappulary",
-      "title": "Vocappulary",
-      "url": "https://agarnung.github.io/projects/vocappulary.html",
-      "text": "Aplicación para practicar vocabulario inglés-español con repetición espaciada.",
+      "id": "project-awesome-3d-point-cloud-denoising",
+      "title": "awesome-3d-point-cloud-denoising",
+      "url": "https://agarnung.github.io/projects/awesome-3d-point-cloud-denoising.html",
+      "text": "A curated list of awesome 3D point cloud denoising papers",
       "tags": [
-        "idiomas",
-        "educación",
-        "vocabulario"
+        "proyecto",
+        "HTML"
       ]
     },
     {
-      "id": "hydra-music-recorder",
-      "title": "hydra-music-recorder",
-      "url": "https://agarnung.github.io/projects/hydra-music-recorder.html",
-      "text": "Herramienta para grabar y analizar música en directo con visuales reactivos.",
+      "id": "project-awesome",
+      "title": "Awesome",
+      "url": "https://agarnung.github.io/projects/awesome.html",
+      "text": "A curated list of awesome lists about all kinds of interesting topics (fork of sindresorhus/awesome).",
       "tags": [
-        "música",
-        "audio",
-        "herramientas"
+        "proyecto",
+        "Awesome",
+        "Markdown"
       ]
     },
     {
-      "id": "image-denoising",
-      "title": "image-denoising-taxonomy",
-      "url": "https://agarnung.github.io/projects/image-denoising-taxonomy.html",
-      "text": "Taxonomía y experimentos de eliminación de ruido en imágenes con visión por computador y aprendizaje profundo.",
+      "id": "project-basic-app-cross-compilation",
+      "title": "Basic App Cross Compilation",
+      "url": "https://agarnung.github.io/projects/basic-app-cross-compilation.html",
+      "text": "A simple Qt app dedicated to cross-compiling in different platforms.",
       "tags": [
-        "visión",
-        "imágenes",
-        "denoising",
-        "investigación"
+        "proyecto",
+        "C",
+        "C++",
+        "Qt",
+        "Shell"
       ]
     },
     {
-      "id": "citeweave",
+      "id": "project-citeweave",
       "title": "CiteWeave",
       "url": "https://agarnung.github.io/projects/citeweave.html",
-      "text": "Herramienta para explorar y relacionar citas y publicaciones científicas con grafos de conocimiento.",
+      "text": "Graph-native literature review with Relate: citation paths, bridges, spectral communities and a local web UI.",
       "tags": [
+        "proyecto",
+        "Graph",
+        "Citations",
+        "Web UI"
+      ]
+    },
+    {
+      "id": "project-computer-vision-miscellaneous",
+      "title": "computer-vision-miscellaneous",
+      "url": "https://agarnung.github.io/projects/computer-vision-miscellaneous.html",
+      "text": "Code snippets for my personal blog",
+      "tags": [
+        "proyecto",
+        "computer vision"
+      ]
+    },
+    {
+      "id": "project-cv-theremin",
+      "title": "cv-theremin",
+      "url": "https://agarnung.github.io/projects/cv-theremin.html",
+      "text": "A handtracking and 2D camera based digital theremin",
+      "tags": [
+        "proyecto",
+        "Python"
+      ]
+    },
+    {
+      "id": "project-daily-riddler",
+      "title": "Daily Riddler",
+      "url": "https://agarnung.github.io/projects/daily-riddler.html",
+      "text": "A daily riddle game for Reddit: free answer, closeness score, streak and leaderboard, built with Devvit Web.",
+      "tags": [
+        "proyecto",
+        "Devvit",
+        "Reddit",
+        "Web"
+      ]
+    },
+    {
+      "id": "project-fast-vision",
+      "title": "Fast Vision",
+      "url": "https://agarnung.github.io/projects/fast-vision.html",
+      "text": "A FastAPI-based CV surveillance application with AI detection and segmentation.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Docker"
+      ]
+    },
+    {
+      "id": "project-flameshot-ai",
+      "title": "Flameshot AI",
+      "url": "https://agarnung.github.io/projects/flameshot-ai.html",
+      "text": "Powerful yet simple to use screenshot software, with AI features.",
+      "tags": [
+        "proyecto",
+        "C++",
+        "CMake",
+        "Shell",
+        "C"
+      ]
+    },
+    {
+      "id": "project-fourier-cropper",
+      "title": "Fourier Cropper",
+      "url": "https://agarnung.github.io/projects/fourier-cropper.html",
+      "text": "An application to filter an image in the frequency domain.",
+      "tags": [
+        "proyecto",
+        "C++",
+        "Qt",
+        "OpenCV",
+        "Docker"
+      ]
+    },
+    {
+      "id": "project-histogram-simulator",
+      "title": "Histogram Simulator",
+      "url": "https://agarnung.github.io/projects/histogram-simulator.html",
+      "text": "An application to perform LUT-based image histogram modification interactively.",
+      "tags": [
+        "proyecto",
+        "C++",
+        "Qt",
+        "OpenCV",
+        "Docker"
+      ]
+    },
+    {
+      "id": "project-hydra-music-recorder",
+      "title": "Hydra Music Recorder",
+      "url": "https://agarnung.github.io/projects/hydra-music-recorder.html",
+      "text": "A simple framework to customize Hydra visuals and record them along with music.",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "HTML",
+        "Shell",
+        "Hydra"
+      ]
+    },
+    {
+      "id": "project-image-colorization-exploration",
+      "title": "image-colorization-exploration",
+      "url": "https://agarnung.github.io/projects/image-colorization-exploration.html",
+      "text": "An attempt to colorize my old photos",
+      "tags": [
+        "proyecto",
+        "Python",
+        "Jupyter Notebook"
+      ]
+    },
+    {
+      "id": "project-image-deblurring-exploration",
+      "title": "image-deblurring-exploration",
+      "url": "https://agarnung.github.io/projects/image-deblurring-exploration.html",
+      "text": "An attempt to make my mobile phone's camera work",
+      "tags": [
+        "proyecto",
+        "Python",
+        "C++",
+        "Jupyter Notebook",
+        "Markdown"
+      ]
+    },
+    {
+      "id": "project-image-denoising-taxonomy",
+      "title": "Image Denoising Taxonomy",
+      "url": "https://agarnung.github.io/projects/image-denoising-taxonomy.html",
+      "text": "A web dedicated to the taxonomy of image denoising methods.",
+      "tags": [
+        "proyecto",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "id": "project-image-inpainting-app",
+      "title": "image-inpainting-app",
+      "url": "https://agarnung.github.io/projects/image-inpainting-app.html",
+      "text": "A Qt-based application to restore images with various inpainting methods",
+      "tags": [
+        "proyecto",
+        "C++",
+        "Qt",
+        "Docker"
+      ]
+    },
+    {
+      "id": "project-imageimage",
+      "title": "imageimage",
+      "url": "https://agarnung.github.io/projects/imageimage.html",
+      "text": "A Python program that converts images into image representations",
+      "tags": [
+        "proyecto",
+        "Python"
+      ]
+    },
+    {
+      "id": "project-innovart-2027",
+      "title": "InnovArt 2027",
+      "url": "https://agarnung.github.io/projects/innovart-2027.html",
+      "text": "Art + technology project for InnovArt 2027.",
+      "tags": [
+        "proyecto",
+        "Art",
+        "Technology"
+      ]
+    },
+    {
+      "id": "project-knowledge-graph-insights",
+      "title": "Knowledge Graph Insights",
+      "url": "https://agarnung.github.io/projects/knowledge-graph-insights.html",
+      "text": "Atlassian Forge app that reads the Confluence/Jira link graph and surfaces orphan pages and hidden clusters with spectral clustering and heat-flow.",
+      "tags": [
+        "proyecto",
+        "TypeScript",
+        "Atlassian Forge",
+        "Confluence",
+        "Jira"
+      ]
+    },
+    {
+      "id": "project-material-alch3mist",
+      "title": "material-alch3mist",
+      "url": "https://agarnung.github.io/projects/material-alch3mist.html",
+      "text": "An end-to-end text-to-mesh FLUX.1 Kontext [dev]-based diffusion model specialized on texture generation.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "OpenWebUI",
+        "FLUX",
+        "AI-Toolkit",
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": "project-memory-place",
+      "title": "Memory Place",
+      "url": "https://agarnung.github.io/projects/memory-place.html",
+      "text": "Memory Place - Learn AR with SPECS (Devpost): a reminiscence space for Snap Spectacles used with a caregiver.",
+      "tags": [
+        "proyecto",
+        "TypeScript",
+        "HTML",
+        "JavaScript",
+        "AR"
+      ]
+    },
+    {
+      "id": "project-miniVirgil",
+      "title": "miniVirgil",
+      "url": "https://agarnung.github.io/projects/miniVirgil.html",
+      "text": "Assistant to the Ultimate AI Companion.",
+      "tags": [
+        "proyecto",
+        "C",
+        "C++",
+        "Python",
+        "ESP32"
+      ]
+    },
+    {
+      "id": "project-necrofax",
+      "title": "NecroFax",
+      "url": "https://agarnung.github.io/projects/necrofax.html",
+      "text": "A fax machine for the other side: a dead technology revived in the browser with a real frame codec and a simplified T.30 handshake.",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ]
+    },
+    {
+      "id": "project-noguer.ai",
+      "title": "noguer.ai",
+      "url": "https://agarnung.github.io/projects/noguer.ai.html",
+      "text": "Un modelo de difusión (FLUX.1) fine-tuneado con PEFT (LoRA) que dibuja como Miguel Noguera.",
+      "tags": [
+        "proyecto",
+        "FLUX.1",
+        "LoRA",
+        "ComfyUI",
+        "AI-Toolkit"
+      ]
+    },
+    {
+      "id": "project-option-selector",
+      "title": "Option Selector",
+      "url": "https://agarnung.github.io/projects/option-selector.html",
+      "text": "A multi-attribute decision making (MADM) program to help choose between multiple options, such as a job.",
+      "tags": [
+        "proyecto",
+        "Python",
+        "MADM"
+      ]
+    },
+    {
+      "id": "project-pi-memorizer",
+      "title": "pi-memorizer",
+      "url": "https://agarnung.github.io/projects/pi-memorizer.html",
+      "text": "A game to memorize arbitrary digits of aprox. 22/7",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "web-game"
+      ]
+    },
+    {
+      "id": "project-qnx-robot-arm-control",
+      "title": "QNX Robot Arm Control",
+      "url": "https://agarnung.github.io/projects/qnx-robot-arm-control.html",
+      "text": "Hard real-time control core for a UR20, ported to QNX Neutrino 8.0 with native message passing; runs in QEMU with URSim/mock.",
+      "tags": [
+        "proyecto",
+        "C",
+        "Python",
+        "Shell",
+        "Makefile",
+        "QNX"
+      ]
+    },
+    {
+      "id": "project-redactly",
+      "title": "Redactly",
+      "url": "https://agarnung.github.io/projects/redactly.html",
+      "text": "Privacy-first screenshot assistant built on Firebase AI Logic hybrid inference: redact locally, ask globally.",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Python",
+        "Shell"
+      ]
+    },
+    {
+      "id": "project-rune-vault",
+      "title": "Rune Vault",
+      "url": "https://agarnung.github.io/projects/rune-vault.html",
+      "text": "A daily code-deduction game for Reddit built with Devvit Web.",
+      "tags": [
+        "proyecto",
+        "Devvit",
+        "Reddit",
+        "Web"
+      ]
+    },
+    {
+      "id": "project-srinivasasays",
+      "title": "Srinivasa Says",
+      "url": "https://agarnung.github.io/projects/srinivasasays.html",
+      "text": "Un juego al estilo Simon Says basado en ATmega328P que reproduce dígitos de π en notas musicales.",
+      "tags": [
+        "proyecto",
+        "electronics",
+        "PCB",
+        "C"
+      ]
+    },
+    {
+      "id": "project-threepde",
+      "title": "threepde",
+      "url": "https://agarnung.github.io/projects/threepde.html",
+      "text": "A 3D visualization of image evolution under partial differential equations",
+      "tags": [
+        "proyecto",
+        "Three.js",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "id": "project-vocappulary",
+      "title": "vocappulary",
+      "url": "https://agarnung.github.io/projects/vocappulary.html",
+      "text": "Desktop app to practice vocabulary in French 🇫🇷 and English 🇬🇧 to Spanish 🇪🇸",
+      "tags": [
+        "proyecto",
+        "Python"
+      ]
+    },
+    {
+      "id": "project-web-riddler",
+      "title": "web-riddler",
+      "url": "https://agarnung.github.io/projects/web-riddler.html",
+      "text": "A web game where an LLM riddles you",
+      "tags": [
+        "proyecto",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "web-game"
+      ]
+    },
+    {
+      "id": "project-x86-64-assembly-intro",
+      "title": "x86-64-assembly-intro",
+      "url": "https://agarnung.github.io/projects/x86-64-assembly-intro.html",
+      "text": "Introductory exercises to assembly language",
+      "tags": [
+        "proyecto",
+        "Assembly",
+        "C",
+        "C++",
+        "Shell"
+      ]
+    },
+    {
+      "id": "page-about",
+      "title": "About",
+      "url": "https://agarnung.github.io/about/",
+      "text": "About Me Hi, I am :globe with meridians:, My interests focus on the research and development of analytical techniques and machine learning for computer vision and image processing to continuously improve a variety of applications, with an emphasis on cutting edge systems and processes that involve object inspection and measurement algorithms, particularly in digital images and 3D point clouds. Additionally, I am deeply interested in large language models (LLMs), multimodal models (VLMs), generative and diffusion models, and their deployment across diverse real world applications. Download Resu",
+      "tags": [
+        "sobre mí",
+        "about",
+        "alejandro",
+        "quién",
+        "diseñó",
+        "autor"
+      ]
+    },
+    {
+      "id": "page-publications",
+      "title": "Publications",
+      "url": "https://agarnung.github.io/publications/",
+      "text": "Papers Some journal publications during research time. Preprints Eventually, I research a few exciting topics in image processing and computer vision. Works My academic finals projects, published openly. Other A few write ups and more informal, short format essays.",
+      "tags": [
+        "publicaciones",
         "papers",
-        "grafos",
         "investigación"
       ]
     },
     {
-      "id": "memory-place",
-      "title": "Memory Place",
-      "url": "https://agarnung.github.io/projects/memory-place.html",
-      "text": "Espacio de reminiscencia en realidad aumentada para personas mayores con Alzheimer y sus cuidadores.",
+      "id": "post-DOPvsOOP",
+      "title": "Data-Oriented Programming vs Object-Oriented Programming",
+      "url": "https://agarnung.github.io/blog/DOPvsOOP.html",
+      "text": "An practical introduction to the useful programming concept of DOP",
       "tags": [
-        "realidad aumentada",
-        "salud",
-        "memoria"
+        "blog",
+        "C++",
+        "programming"
       ]
     },
     {
-      "id": "qnx-robot-arm-control",
-      "title": "QNX Robot Arm Control",
-      "url": "https://agarnung.github.io/projects/qnx-robot-arm-control.html",
-      "text": "Control de un brazo robot con visión por computador sobre QNX, con benchmark de latencia.",
+      "id": "post-shape-normalization",
+      "title": "Shape Normalization",
+      "url": "https://agarnung.github.io/blog/shape-normalization.html",
+      "text": "A technique to normalize shapes for robustness against varying geometry in identification tasks",
       "tags": [
-        "robótica",
-        "qnx",
-        "visión"
+        "blog",
+        "image processing"
       ]
     },
     {
-      "id": "sobre-mi",
-      "title": "Sobre mí",
-      "url": "https://agarnung.github.io/about/",
-      "text": "Alejandro Garnung Menéndez diseñó este portfolio y su agente. Es doctorando e investiga visión por computador, imágenes y aprendizaje profundo.",
+      "id": "post-torus-fit",
+      "title": "Torus fitting",
+      "url": "https://agarnung.github.io/blog/torus-fit.html",
+      "text": "A resourceful least-squares Taylor-based torus fitting algorithm",
       "tags": [
-        "sobre mí",
-        "autor",
-        "diseñador",
-        "quién",
-        "creó",
-        "agente"
+        "blog",
+        "math",
+        "geometry"
       ]
     },
     {
-      "id": "proyecto-actual",
-      "title": "Proyecto actual: Agentify",
-      "url": "https://agarnung.github.io/projects/",
-      "text": "Actualmente Alejandro trabaja en Agentify, la capa open source que convierte cualquier web en una web agéntica; su portfolio es la primera implementación.",
+      "id": "post-geometric-fitting-intuition-pt1",
+      "title": "Geometric fitting intuition pt. I",
+      "url": "https://agarnung.github.io/blog/geometric-fitting-intuition-pt1.html",
+      "text": "A friendly introduction to geometric fitting algorithms",
       "tags": [
-        "actual",
-        "trabajando",
-        "proyecto",
-        "agentify",
-        "ia"
+        "blog",
+        "math",
+        "geometry"
+      ]
+    },
+    {
+      "id": "post-geometric-fitting-intuition-pt2",
+      "title": "Geometric fitting intuition pt. II",
+      "url": "https://agarnung.github.io/blog/geometric-fitting-intuition-pt2.html",
+      "text": "A friendly introduction to geometric fitting algorithms",
+      "tags": [
+        "blog",
+        "math",
+        "geometry"
+      ]
+    },
+    {
+      "id": "post-geometric-fitting-intuition-pt0",
+      "title": "Geometric fitting intuition pt. 0",
+      "url": "https://agarnung.github.io/blog/geometric-fitting-intuition-pt0.html",
+      "text": "A friendly introduction to geometric fitting algorithms",
+      "tags": [
+        "blog",
+        "math",
+        "geometry"
+      ]
+    },
+    {
+      "id": "post-conformal-prediction",
+      "title": "Conformal Prediction - First glance",
+      "url": "https://agarnung.github.io/blog/conformal-prediction.html",
+      "text": "Quantifying uncertainity in Machine Learning",
+      "tags": [
+        "blog",
+        "math",
+        "machine learning",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-methaphorizing-neural-networks",
+      "title": "Metaphorizing Neural Networks",
+      "url": "https://agarnung.github.io/blog/methaphorizing-neural-networks.html",
+      "text": "Metaphorically explaining Neural Networks",
+      "tags": [
+        "blog",
+        "machine learning",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-level-sets",
+      "title": "Level sets",
+      "url": "https://agarnung.github.io/blog/level-sets.html",
+      "text": "An introduction to the level sets method in image processing",
+      "tags": [
+        "blog",
+        "image processing",
+        "math"
+      ]
+    },
+    {
+      "id": "post-linux-tree",
+      "title": "Linux tree",
+      "url": "https://agarnung.github.io/blog/linux-tree.html",
+      "text": "Briefly analyzing Linux tree structure",
+      "tags": [
+        "blog",
+        "Linux",
+        "programming",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-fast-3D-processing",
+      "title": "Fast 3D processing",
+      "url": "https://agarnung.github.io/blog/fast-3D-processing.html",
+      "text": "Pushing the limits of fast 3D applications",
+      "tags": [
+        "blog",
+        "programming",
+        "C++"
+      ]
+    },
+    {
+      "id": "post-little-math-challenge-I",
+      "title": "Little math challenge I",
+      "url": "https://agarnung.github.io/blog/little-math-challenge-I.html",
+      "text": "Una vez alguien me lanzó una adivinanza matemática a modo de desafío. Decía \"más o menos\" así (pues daremos aquí dos versiones)...",
+      "tags": [
+        "blog",
+        "math"
+      ]
+    },
+    {
+      "id": "post-naive-even-ilumination",
+      "title": "Naive even ilumination",
+      "url": "https://agarnung.github.io/blog/naive-even-ilumination.html",
+      "text": "A simple and efficient method to correct uneven ilumination in images",
+      "tags": [
+        "blog",
+        "image processing"
+      ]
+    },
+    {
+      "id": "post-ATMega328PU_two_leds",
+      "title": "ATMega328PU with two LEDs",
+      "url": "https://agarnung.github.io/blog/ATMega328PU_two_leds.html",
+      "text": "Developing a basic ATMega328P application",
+      "tags": [
+        "blog",
+        "electronics",
+        "IoT"
+      ]
+    },
+    {
+      "id": "post-filtering-1d",
+      "title": "1D Filtering",
+      "url": "https://agarnung.github.io/blog/filtering-1d.html",
+      "text": "Filtering a chord and a profile",
+      "tags": [
+        "blog",
+        "computer science",
+        "programming"
+      ]
+    },
+    {
+      "id": "post-resizing-vdi",
+      "title": "Resizing VDI",
+      "url": "https://agarnung.github.io/blog/resizing-vdi.html",
+      "text": "Trying to resize the (virtual) disk of my virtual machine",
+      "tags": [
+        "blog",
+        "informatics"
+      ]
+    },
+    {
+      "id": "post-summarizing-a-text",
+      "title": "Summarizing a text",
+      "url": "https://agarnung.github.io/blog/summarizing-a-text.html",
+      "text": "Exploring semantics mathematically",
+      "tags": [
+        "blog",
+        "machine learning",
+        "computer science"
+      ]
+    },
+    {
+      "id": "post-convex-optimization-II",
+      "title": "Convex Optimization II",
+      "url": "https://agarnung.github.io/blog/convex-optimization-II.html",
+      "text": "Solving a real LP basic problem",
+      "tags": [
+        "blog",
+        "math"
+      ]
+    },
+    {
+      "id": "post-convex-optimization-I",
+      "title": "Convex Optimization I",
+      "url": "https://agarnung.github.io/blog/convex-optimization-I.html",
+      "text": "Convex optimization in action - boosting energy efficiency",
+      "tags": [
+        "blog",
+        "math",
+        "programming"
+      ]
+    },
+    {
+      "id": "post-nerfstudio",
+      "title": "NeRF Studio",
+      "url": "https://agarnung.github.io/blog/nerfstudio.html",
+      "text": "Playing with Radiance Fields, NeRF and other techniques",
+      "tags": [
+        "blog",
+        "computer vision"
+      ]
+    },
+    {
+      "id": "post-casual-commercial-surveillance",
+      "title": "Casual commercial surveillance",
+      "url": "https://agarnung.github.io/blog/casual-commercial-surveillance.html",
+      "text": "Installing and configuring a simple home surveillance camera",
+      "tags": [
+        "blog",
+        "IoT"
+      ]
+    },
+    {
+      "id": "post-termux",
+      "title": "Termux",
+      "url": "https://agarnung.github.io/blog/termux.html",
+      "text": "A Linux inside a mobile phone",
+      "tags": [
+        "blog",
+        "Linux",
+        "programming"
+      ]
+    },
+    {
+      "id": "post-three-PDE",
+      "title": "three-pde",
+      "url": "https://agarnung.github.io/blog/three-PDE.html",
+      "text": "Visualización 3D de la Evolución de Imágenes bajo Ecuaciones Diferenciales Parciales",
+      "tags": [
+        "blog",
+        "math",
+        "image processing"
+      ]
+    },
+    {
+      "id": "post-casual-physics-wash",
+      "title": "Casual Physics - Wash",
+      "url": "https://agarnung.github.io/blog/casual-physics-wash.html",
+      "text": "Eficacia termodinámica del agua caliente en la limpieza de vajillas",
+      "tags": [
+        "blog",
+        "physics"
+      ]
+    },
+    {
+      "id": "post-opencvjs",
+      "title": "OpenCV.js",
+      "url": "https://agarnung.github.io/blog/opencvjs.html",
+      "text": "Demostración interactiva de procesamiento de imágenes usando OpenCV.js en el navegador",
+      "tags": [
+        "blog",
+        "image processing",
+        "computer vision",
+        "programming"
+      ]
+    },
+    {
+      "id": "post-JPEG",
+      "title": "JPEG",
+      "url": "https://agarnung.github.io/blog/JPEG.html",
+      "text": "El algoritmo de compresión de imágenes por antonomasia",
+      "tags": [
+        "blog",
+        "image processing"
+      ]
+    },
+    {
+      "id": "post-cloning-an-RFID-card",
+      "title": "Cloning a RFID card",
+      "url": "https://agarnung.github.io/blog/cloning-an-RFID-card.html",
+      "text": "That's it, how to clone a simple RFID card.",
+      "tags": [
+        "blog",
+        "IoT"
+      ]
+    },
+    {
+      "id": "post-srinivasa-says",
+      "title": "Srinivasa Says",
+      "url": "https://agarnung.github.io/blog/srinivasa-says.html",
+      "text": "Un juego al estilo Simon Says basado en ATmega328P que reproduce dígitos de π en notas musicales.",
+      "tags": [
+        "blog",
+        "electronics"
+      ]
+    },
+    {
+      "id": "post-casual-physics-diffuse-light",
+      "title": "Casual Physics - Diffuse light",
+      "url": "https://agarnung.github.io/blog/casual-physics-diffuse-light.html",
+      "text": "Un fenómeno óptico del día a día",
+      "tags": [
+        "blog",
+        "physics",
+        "optics",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-linux-utils",
+      "title": "Linux utils",
+      "url": "https://agarnung.github.io/blog/linux-utils.html",
+      "text": "Unas utilidades de terminal que siempre uso en Linux.",
+      "tags": [
+        "blog",
+        "Linux"
+      ]
+    },
+    {
+      "id": "post-digital-storage",
+      "title": "Almacenamiento digital y mantenimiento de discos",
+      "url": "https://agarnung.github.io/blog/digital-storage.html",
+      "text": "Mantenimiento preventivo de unidades de almacenamiento en general para prevenir pérdida de datos.",
+      "tags": [
+        "blog",
+        "Linux",
+        "informatics"
+      ]
+    },
+    {
+      "id": "post-web-resources",
+      "title": "Web resources",
+      "url": "https://agarnung.github.io/blog/web-resources.html",
+      "text": "A curated list of interesting web resources. Constantly updated.",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-hydra",
+      "title": "Creating music videos with Hydra",
+      "url": "https://agarnung.github.io/blog/hydra.html",
+      "text": "Experiments with Hydra to generate audio-reactive visuals and create music videos automatically",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-llms-history",
+      "title": "¿Qué había antes de los LLMs?",
+      "url": "https://agarnung.github.io/blog/llms-history.html",
+      "text": "Brevísima historia de la programación en NLP (Natural Language Processing)",
+      "tags": [
+        "blog",
+        "computer science",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-quantum-post",
+      "title": "Claves y criptografía cuántica",
+      "url": "https://agarnung.github.io/blog/quantum-post.html",
+      "text": "Computación cuántica y criptografía - por qué aumentar claves no es (o puede no ser) suficiente",
+      "tags": [
+        "blog",
+        "computer science",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-curse-of-dimensionality-in-llms",
+      "title": "Maldición de la dimensionalidad en LLMs",
+      "url": "https://agarnung.github.io/blog/curse-of-dimensionality-in-llms.html",
+      "text": "¿Por qué no aparece la maldición de dimensionalidad en embeddings de LLMs?",
+      "tags": [
+        "blog",
+        "computer science",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-casual-physics-wheels",
+      "title": "Casual Physics - Wheels",
+      "url": "https://agarnung.github.io/blog/casual-physics-wheels.html",
+      "text": "Gas ideal, Gay-Lussac, enfriamiento de Newton y modelo térmico del neumático.",
+      "tags": [
+        "blog",
+        "physics",
+        "thermodynamics",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-computación-neuromórfica",
+      "title": "Computación Neuromórfica",
+      "url": "https://agarnung.github.io/blog/computación-neuromórfica.html",
+      "text": "Un primer acercamiento a este paradigma de computación.",
+      "tags": [
+        "blog",
+        "computer science",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-ideas",
+      "title": "Ideas",
+      "url": "https://agarnung.github.io/blog/ideas.html",
+      "text": "Ideas, TODOs, potenciales proyectos postergados hasta un futuro incierto.",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-madera",
+      "title": "Madera",
+      "url": "https://agarnung.github.io/blog/madera.html",
+      "text": "Ideas para tallar en madera postergadas hasta un futuro incierto.",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-minecraft-server",
+      "title": "Servidor de Minecraft",
+      "url": "https://agarnung.github.io/blog/minecraft-server.html",
+      "text": "Levantando un servidor de Minecraft propio y ventajas e inconvenientes de múltiples alternativas.",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-brain-processing",
+      "title": "Brain Processing",
+      "url": "https://agarnung.github.io/blog/brain-processing.html",
+      "text": "Reflexión anecdótica sobre el funcionamiento del cerebro",
+      "tags": [
+        "blog",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-AEs",
+      "title": "Autoencoders",
+      "url": "https://agarnung.github.io/blog/AEs.html",
+      "text": "Breve reseña teórica sobre los autoencoders y sus variantes (tipos, historia y detección de anomalías)",
+      "tags": [
+        "blog",
+        "machine learning",
+        "deep learning",
+        "divulgation"
+      ]
+    },
+    {
+      "id": "post-casual-physics-electron-flow",
+      "title": "Casual Physics - Electron flow",
+      "url": "https://agarnung.github.io/blog/casual-physics-electron-flow.html",
+      "text": "Un comentario sobre la electricidad, el electromagnetismo y la cosecha de energía del campo.",
+      "tags": [
+        "blog",
+        "physics"
+      ]
+    },
+    {
+      "id": "post-casual-surveillance",
+      "title": "Casual surveillance",
+      "url": "https://agarnung.github.io/blog/casual-surveillance.html",
+      "text": "ESP32-CAM, Orange Pi y Tailscale para vigilancia casera por web",
+      "tags": [
+        "blog",
+        "IoT"
+      ]
+    },
+    {
+      "id": "post-control-systems-I",
+      "title": "Sistemas de control I",
+      "url": "https://agarnung.github.io/blog/control-systems-I.html",
+      "text": "Fundamentos de control — planta, función de transferencia, lazo abierto/cerrado, proporcional y libros clásicos.",
+      "tags": [
+        "blog",
+        "engineering",
+        "informatics"
+      ]
+    },
+    {
+      "id": "post-control-systems-II",
+      "title": "Sistemas de control II",
+      "url": "https://agarnung.github.io/blog/control-systems-II.html",
+      "text": "Lazo cerrado con P, I y D y la receta práctica de sintonía (más Ziegler–Nichols).",
+      "tags": [
+        "blog",
+        "engineering",
+        "informatics"
+      ]
+    },
+    {
+      "id": "post-filebrowser-raspberry-pi",
+      "title": "FileBrowser en la Raspberry Pi",
+      "url": "https://agarnung.github.io/blog/filebrowser-raspberry-pi.html",
+      "text": "Gestor de archivos por web.",
+      "tags": [
+        "blog",
+        "Linux",
+        "IoT",
+        "informatics"
+      ]
+    },
+    {
+      "id": "post-libros",
+      "title": "Libros",
+      "url": "https://agarnung.github.io/blog/libros.html",
+      "text": "Libros a comprar en un futuro incierto.",
+      "tags": [
+        "blog",
+        "misc"
+      ]
+    },
+    {
+      "id": "post-fourier-faces",
+      "title": "Fourier Faces",
+      "url": "https://agarnung.github.io/blog/fourier-faces.html",
+      "text": "Descriptores de Fourier de contorno en vivo.",
+      "tags": [
+        "blog",
+        "image processing",
+        "computer vision"
+      ]
+    },
+    {
+      "id": "post-miniVirgil",
+      "title": "miniVirgil",
+      "url": "https://agarnung.github.io/blog/miniVirgil.html",
+      "text": "A tiny ESP32-S3 voice endpoint for an AI assistant.",
+      "tags": [
+        "blog",
+        "electronics",
+        "IoT",
+        "AI"
+      ]
+    },
+    {
+      "id": "post-falacias-logicas",
+      "title": "Falacias lógicas y catálogo etimológico",
+      "url": "https://agarnung.github.io/blog/falacias-logicas.html",
+      "text": "Una guía interesada de las falacias lógicas, su origen etimológico y un ejemplo para detectarlas.",
+      "tags": [
+        "blog",
+        "philosophy"
+      ]
+    },
+    {
+      "id": "post-simple-noise-filters",
+      "title": "Comparación de filtros de denoising con OpenCV.js",
+      "url": "https://agarnung.github.io/blog/simple-noise-filters.html",
+      "text": "Implementación manual y comparación de filtros de media, media no local, mediana y mediana no local para eliminación de ruido, con PSNR, MSE, tiempos y demo interactiva",
+      "tags": [
+        "blog",
+        "image processing",
+        "computer vision",
+        "programming",
+        "denoising"
+      ]
+    },
+    {
+      "id": "post-casual-physics-alsa-electronics",
+      "title": "Casual Physics - electrónica de a bordo en un autocar de ALSA",
+      "url": "https://agarnung.github.io/blog/casual-physics-alsa-electronics.html",
+      "text": "Qué hay dentro de un bus de ALSA para que podamos cargar nuestros dispositivos electrónicos, cómo funciona y varias cuestiones más.",
+      "tags": [
+        "blog",
+        "physics",
+        "electronics"
       ]
     }
   ]

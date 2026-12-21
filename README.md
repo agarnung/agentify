@@ -36,9 +36,24 @@ docs/            architecture, local LLM, avatar
 ```shell
 npm test              # BM25, schema, actions, agent loop, peer calls
 npm run serve         # static server with CORS on :8080
+npm run build:content # generate content.json from the site's Markdown
 ```
 
 Demo: `/` (portfolio). The widget is a floating popup and picks its content with the `site` attribute.
+
+## Contenido del agente
+
+`src/sites/portfolio/content.json` se **genera en build time**, no en runtime:
+
+```shell
+SITE_DIR=../agarnung.github.io npm run build:content
+```
+
+- Lee `_projects/*.md`, `pages/*.md` y `_posts/*.md` del repo del portfolio.
+- Saca `title`, `description`, `permalink`, `tags` y el primer texto del cuerpo.
+- Escribe `content.json`, que se revisa y se commitea.
+- No hace crawl en runtime: sin CORS, sin latencia y sin indexar páginas privadas.
+- No hay respuestas hardcodeadas: el agente responde solo con este contenido.
 
 ## Principles
 

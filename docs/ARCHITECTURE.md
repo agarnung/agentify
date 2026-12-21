@@ -37,9 +37,15 @@ pregunta → BM25 → contexto → proveedor (JSON) → validar acción
 - El widget elige contenido con el atributo `site` (`portfolio` o `riddler`).
 - Cada sitio tiene su `content.json` y sus acciones.
 
+## Contenido
+
+- `content.json` se genera en build time desde `_projects`, `pages` y `_posts`.
+- En runtime solo se lee ese índice; no se crawlea la web.
+- Las respuestas salen del contenido y de las acciones, sin hardcodear.
+
 ## Decisiones
 
-- El modelo devuelve **JSON estricto**; no se confía en tool calling nativo.
+- El modelo devuelve texto; las acciones se enrutan de forma determinista.
 - Las acciones irreversibles piden confirmación en la UI.
 - El servidor nunca infiere ni guarda claves.
 - Si no hay WebGPU ni WASM, se degrada a buscador estático.
