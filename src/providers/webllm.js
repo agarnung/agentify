@@ -19,7 +19,6 @@ export class WebLLMProvider extends Provider {
       messages,
       stream: true,
       temperature,
-      ...(json ? { response_format: { type: 'json_object' } } : {}),
     });
     for await (const chunk of chunks) {
       const token = chunk.choices?.[0]?.delta?.content ?? '';
