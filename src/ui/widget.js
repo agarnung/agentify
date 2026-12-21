@@ -33,6 +33,12 @@ const TEMPLATE = `
   details.settings .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   details.settings label { display: flex; gap: 4px; align-items: center; }
   details.settings input, details.settings select { font-size: 12px; padding: 4px; }
+  details.help { border-top: 1px solid #d0d7de; padding: 8px 10px; font-size: 12px; color: #1f2328; }
+  details.help[hidden] { display: none; }
+  details.help summary { cursor: pointer; color: #57606a; }
+  details.help ul { margin: 8px 0; padding-left: 18px; }
+  details.help code { font-size: 11px; }
+  details.help button { margin-top: 6px; }
   @media (max-width: 480px) {
     :host { right: 16px; bottom: 16px; }
     .panel { right: 8px; left: 8px; bottom: 80px; width: auto; height: min(70vh, 560px); }
@@ -69,6 +75,17 @@ const TEMPLATE = `
       <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC" size="24" /></label>
     </div>
   </details>
+  <details class="help" data-help hidden>
+    <summary>¿No carga el agente?</summary>
+    <ul>
+      <li>Chrome/Edge: actualiza y activa la aceleración por hardware.</li>
+      <li>Chrome en Linux: instala drivers Vulkan y activa <code>chrome://flags/#enable-unsafe-webgpu</code>.</li>
+      <li>Firefox: <code>about:config</code> → <code>dom.webgpu.enabled = true</code>.</li>
+      <li>Safari 18+ o prueba otro navegador; en remoto/VM suele no haber GPU.</li>
+    </ul>
+    <p data-gpu>WebGPU: comprobando…</p>
+    <button type="button" data-retry>Reintentar</button>
+  </details>
 </section>
 `;
 
@@ -90,6 +107,9 @@ export class PortfolioAgent extends HTMLElement {
     this.providerSelect = root.querySelector('[data-provider]');
     this.modelInput = root.querySelector('[data-model]');
     this.avatarEl = root.querySelector('[data-avatar]');
+    this.help = root.querySelector('[data-help]');
+    this.gpuStatus = root.querySelector('[data-gpu]');
+    this.retryButton = root.querySelector('[data-retry]');
     this.provider = null;
     this.fallback = false;
     this.open = false;
@@ -111,6 +131,8 @@ export class PortfolioAgent extends HTMLElement {
       this.ask(this.input.value.trim());
     });
     this.stopButton.addEventListener('click', () => this.stop());
+    this.retryButton.addEventListener('click', () => this.retryProvider());
+    this.gpuStatus.textContent = `WebGPU: ${navigator.gpu ? 'disponible' : 'no disponible'}`;
   }
 
   toggle() {
@@ -232,10 +254,20 @@ export class PortfolioAgent extends HTMLElement {
       }
       this.fallback = true;
       this.status.textContent = 'sin agente local';
+      this.help.hidden = false;
       console.error('No se pudo cargar ningún modelo local', lastError);
     } finally {
       this.stopButton.disabled = true;
     }
+  }
+
+  async retryProvider() {
+    this.fallback = false;
+    this.provider = null;
+    this.help.hidden = true;
+    this.status.textContent = 'reintentando…';
+    await this.ensureProvider();
+    if (!this.fallback) this.append('agent', 'Modelo listo. Pregunta otra vez.');
   }
 
   async ask(question) {
