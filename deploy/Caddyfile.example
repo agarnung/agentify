@@ -1,0 +1,54 @@
+# Plantilla del Caddyfile para tu versión.
+# Copia este archivo a deploy/Caddyfile (ignorado por git) y rellena los valores.
+
+{
+	email TU_EMAIL
+}
+
+(comun) {
+	encode zstd gzip
+	header {
+		?Strict-Transport-Security "max-age=31536000"
+		?X-Content-Type-Options "nosniff"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		?X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	log {
+		output file /var/log/caddy/{args[0]}.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					delete secret
+					delete token
+					delete email
+				}
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+			}
+		}
+	}
+}
+
+TU_DOMINIO {
+	import comun agentify
+	root * /opt/agentify
+	file_server
+
+	@cors {
+		header_regexp Origin ^https?://(www\.)?(TU_ORIGEN|localhost:4000|127\.0\.0\.1:4000)$
+	}
+	header @cors Access-Control-Allow-Origin "{http.request.header.Origin}"
+	header Vary Origin
+
+	@options method OPTIONS
+	respond @options 204
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://esm.run https://cdn.jsdelivr.net; connect-src 'self' https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://raw.githubusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"
+	}
+}
