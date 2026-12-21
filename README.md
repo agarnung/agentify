@@ -30,7 +30,7 @@ src/providers/   base, webllm, wllama, index
 src/ui/          <portfolio-agent> widget + procedural 3D avatar
 src/sites/       portfolio content and actions
 test/            node:test
-docs/            architecture, local LLM
+docs/            architecture, local LLM, avatar
 ```
 
 ## Commands
@@ -56,7 +56,8 @@ Demo: `/` (portfolio). The widget is a floating popup and picks its content with
 - **`open-agentic-web` (Open Agentic Web):** spec-compliant site with BYOK, adapter and cross-site calls.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`docs/LOCAL-LLM.md`](docs/LOCAL-LLM.md).
+[`docs/LOCAL-LLM.md`](docs/LOCAL-LLM.md) y
+[`docs/AVATAR.md`](docs/AVATAR.md).
 
 ## License
 

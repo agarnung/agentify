@@ -76,6 +76,7 @@ export class PortfolioAgent extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = TEMPLATE;
     this.site = this.getAttribute('site') ?? 'portfolio';
+    this.avatarUrl = this.getAttribute('avatar') ?? '';
     this.panel = root.querySelector('[data-panel]');
     this.launcher = root.querySelector('[data-launcher]');
     this.log = root.querySelector('[data-log]');
@@ -139,7 +140,7 @@ export class PortfolioAgent extends HTMLElement {
   ensureAvatar() {
     if (this.avatarStarted) return;
     this.avatarStarted = true;
-    mountAvatar(this.avatarEl).then((avatar) => {
+    mountAvatar(this.avatarEl, { url: this.avatarUrl }).then((avatar) => {
       this.avatar = avatar;
       if (!avatar) this.avatarEl.hidden = true;
     });
