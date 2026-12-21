@@ -8,6 +8,6 @@
   "scripts": {
     "test": "node --test",
     "serve": "node serve.mjs",
-    "build:contest": "node adapters/agentic-web/build.mjs"
+    "build:contest": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && node adapters/agentic-web/build.mjs portfolio && node adapters/agentic-web/build.mjs riddler"
   }
 }

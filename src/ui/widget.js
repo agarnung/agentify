@@ -2,7 +2,7 @@ import { buildIndex, search } from '../core/bm25.js';
 import { createRegistry } from '../core/actions.js';
 import { runAgent } from '../core/agent.js';
 import { detect, createProvider } from '../providers/index.js';
-import { createActions } from '../sites/portfolio/actions.js';
+import { mountAvatar } from './avatar.js';
 
 const TEMPLATE = `
 <style>
@@ -11,7 +11,10 @@ const TEMPLATE = `
   header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
   h2 { font-size: 14px; margin: 0; }
   .status { font-size: 12px; color: #57606a; }
-  .log { height: 280px; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .avatar { height: 140px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+  .avatar:empty { display: none; }
+  .avatar canvas { display: block; }
+  .log { height: 260px; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .msg { max-width: 85%; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; font-size: 14px; }
   .user { align-self: flex-end; background: #0969da; color: #fff; }
   .agent { align-self: flex-start; background: #eaeef2; color: #1f2328; }
@@ -23,28 +26,30 @@ const TEMPLATE = `
   .settings label { display: flex; gap: 4px; align-items: center; }
   .settings input, .settings select { font-size: 12px; padding: 4px; }
   .hidden { display: none; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <div class="box">
   <header>
-    <h2>Agente del portfolio</h2>
-    <span class="status" data-status>cargando…</span>
+    <h2 data-title>Agente del portfolio</h2>
+    <span class="status" data-status role="status">cargando…</span>
   </header>
-  <div class="log" data-log></div>
+  <div class="avatar" data-avatar aria-hidden="true"></div>
+  <div class="log" data-log role="log" aria-live="polite"></div>
   <form data-form>
-    <input type="text" data-input placeholder="Pregunta por mis proyectos…" autocomplete="off" />
+    <input type="text" data-input aria-label="Pregunta" placeholder="Pregunta por mis proyectos…" autocomplete="off" />
     <button type="submit" data-send>Enviar</button>
   </form>
   <div class="settings">
     <label>Proveedor
-      <select data-provider>
+      <select data-provider aria-label="Proveedor">
         <option value="auto">auto</option>
         <option value="webllm">WebGPU</option>
         <option value="wllama">WASM</option>
         <option value="byok">API (clave)</option>
       </select>
     </label>
-    <label>Modelo <input type="text" data-model value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="26" /></label>
-    <label class="byok hidden">Clave <input type="password" data-key placeholder="clave del visitante" /></label>
+    <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="26" /></label>
+    <label class="byok hidden">Clave <input type="password" data-key aria-label="Clave del visitante" placeholder="clave del visitante" /></label>
   </div>
 </div>
 `;
@@ -54,6 +59,7 @@ export class PortfolioAgent extends HTMLElement {
     if (this.shadowRoot) return;
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = TEMPLATE;
+    this.site = this.getAttribute('site') ?? 'portfolio';
     this.log = root.querySelector('[data-log]');
     this.status = root.querySelector('[data-status]');
     this.form = root.querySelector('[data-form]');
@@ -62,10 +68,21 @@ export class PortfolioAgent extends HTMLElement {
     this.providerSelect = root.querySelector('[data-provider]');
     this.modelInput = root.querySelector('[data-model]');
     this.keyInput = root.querySelector('[data-key]');
+    this.avatarEl = root.querySelector('[data-avatar]');
     this.provider = null;
     this.fallback = false;
 
+    if (this.site === 'riddler') {
+      root.querySelector('[data-title]').textContent = 'Agente de web-riddler';
+      this.input.placeholder = 'Pídele un acertijo…';
+    }
+
     this.ready = this.load();
+    this.avatarReady = mountAvatar(this.avatarEl).then((avatar) => {
+      this.avatar = avatar;
+      if (!avatar) this.avatarEl.hidden = true;
+    });
+
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
       this.ask(this.input.value.trim());
@@ -77,16 +94,28 @@ export class PortfolioAgent extends HTMLElement {
 
   async load() {
     try {
-      const res = await fetch(new URL('../sites/portfolio/content.json', import.meta.url));
+      const res = await fetch(new URL(`../sites/${this.site}/content.json`, import.meta.url));
       const data = await res.json();
-      this.documents = data.documents;
+      this.documents = data.documents ?? [];
       this.index = buildIndex(this.documents);
-      this.registry = createRegistry(createActions({ documents: this.documents }));
+
+      if (this.site === 'riddler') {
+        const { createActions } = await import('../sites/riddler/actions.js');
+        this.registry = createRegistry(createActions({ riddles: data.riddles ?? [] }));
+      } else {
+        const { createActions } = await import('../sites/portfolio/actions.js');
+        this.registry = createRegistry(
+          createActions({
+            documents: this.documents,
+            peerUrl: 'https://web-riddler.vercel.app',
+          }),
+        );
+      }
       this.status.textContent = 'listo';
     } catch {
       this.documents = [];
       this.index = buildIndex([]);
-      this.registry = createRegistry(createActions({ documents: [] }));
+      this.registry = createRegistry([]);
       this.fallback = true;
       this.status.textContent = 'sin contenido: revisa el servidor';
     }
@@ -99,6 +128,19 @@ export class PortfolioAgent extends HTMLElement {
     this.log.append(el);
     this.log.scrollTop = this.log.scrollHeight;
     return el;
+  }
+
+  async typeOut(el, text) {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !text) {
+      el.textContent = text;
+      return;
+    }
+    el.textContent = '';
+    for (const char of text) {
+      el.textContent += char;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
   }
 
   async ensureProvider() {
@@ -118,7 +160,7 @@ export class PortfolioAgent extends HTMLElement {
     } catch {
       this.fallback = true;
       this.status.textContent = 'sin agente local: buscador estático';
-      this.append('agent', 'Tu navegador no puede ejecutar el agente local. Te dejo la búsqueda estática del portfolio.');
+      this.append('agent', 'Tu navegador no puede ejecutar el agente local. Te dejo la búsqueda estática.');
     }
   }
 
@@ -145,7 +187,9 @@ export class PortfolioAgent extends HTMLElement {
         question,
         confirm: async (action) => window.confirm(`¿Permitir ${action.name}?`),
       });
-      bubble.textContent = result.answer || 'No tengo una respuesta para eso.';
+      this.avatar?.setSpeaking(true);
+      await this.typeOut(bubble, result.answer || 'No tengo una respuesta para eso.');
+      this.avatar?.setSpeaking(false);
     } catch (error) {
       bubble.textContent = `Error: ${error.message}`;
     } finally {

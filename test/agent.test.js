@@ -7,8 +7,8 @@ import { runAgent } from '../src/core/agent.js';
 const documents = [
   {
     id: 'a',
-    title: 'web-riddler',
-    text: 'juego de acertijos diarios',
+    title: 'documento uno',
+    text: 'texto de ejemplo sobre redes',
     url: 'https://example.com/a',
   },
 ];
@@ -33,8 +33,8 @@ test('responde y ejecuta una acción validada', async () => {
     complete: async () => {
       calls += 1;
       return calls === 1
-        ? JSON.stringify({ answer: 'Es web-riddler.', action: { name: 'open_project', args: { id: 'a' } } })
-        : JSON.stringify({ answer: 'Es web-riddler.', action: null });
+        ? JSON.stringify({ answer: 'Es el documento uno.', action: { name: 'open_project', args: { id: 'a' } } })
+        : JSON.stringify({ answer: 'Es el documento uno.', action: null });
     },
   };
 
@@ -42,10 +42,10 @@ test('responde y ejecuta una acción validada', async () => {
     provider,
     index: buildIndex(documents),
     registry: createRegistry(actions),
-    question: '¿qué es web-riddler?',
+    question: '¿qué es el documento uno?',
   });
 
-  assert.equal(result.answer, 'Es web-riddler.');
+  assert.equal(result.answer, 'Es el documento uno.');
   assert.equal(result.executed.length, 1);
   assert.equal(result.executed[0].name, 'open_project');
 });
@@ -65,7 +65,7 @@ test('rechaza argumentos no válidos y reintenta', async () => {
     provider,
     index: buildIndex(documents),
     registry: createRegistry(actions),
-    question: 'abre web-riddler',
+    question: 'abre el documento uno',
   });
 
   assert.equal(result.answer, 'No sé el id.');

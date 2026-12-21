@@ -1,5 +1,98 @@
-// Avatar 3D opcional. Se implementa en la fase de pulido con three.js + VRM.
-// Devuelve null si no hay modelo: la UI de texto sigue funcionando igual.
-export async function mountAvatar() {
-  return null;
+let THREE = null;
+
+export async function mountAvatar(container, { url = '' } = {}) {
+  if (!container) return null;
+
+  try {
+    THREE ??= await import('https://esm.run/three');
+  } catch {
+    return null;
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 1.35, 4);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.append(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
+  const light = new THREE.DirectionalLight(0xffffff, 1.5);
+  light.position.set(2, 3, 4);
+  scene.add(light);
+
+  const figure = new THREE.Group();
+  const skin = new THREE.MeshStandardMaterial({ color: 0xf2c9a0, roughness: 0.8 });
+  const cloth = new THREE.MeshStandardMaterial({ color: 0x3b6ea5, roughness: 0.7 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x1f2328 });
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 32), skin);
+  head.position.y = 1.35;
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.6, 8, 24), cloth);
+  body.position.y = 0.75;
+  const eyeGeometry = new THREE.SphereGeometry(0.045, 16, 16);
+  const eyeLeft = new THREE.Mesh(eyeGeometry, dark);
+  eyeLeft.position.set(-0.12, 1.4, 0.3);
+  const eyeRight = new THREE.Mesh(eyeGeometry, dark);
+  eyeRight.position.set(0.12, 1.4, 0.3);
+  const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), dark);
+  mouth.position.set(0, 1.22, 0.3);
+  mouth.scale.y = 0.4;
+  figure.add(head, body, eyeLeft, eyeRight, mouth);
+  scene.add(figure);
+
+  if (url) {
+    try {
+      const { GLTFLoader } = await import('https://esm.run/three/examples/jsm/loaders/GLTFLoader.js');
+      const gltf = await new Promise((resolve, reject) => {
+        new GLTFLoader().load(url, resolve, undefined, reject);
+      });
+      scene.remove(figure);
+      scene.add(gltf.scene);
+    } catch {
+      // Si el modelo no carga, se queda el muñeco procedural.
+    }
+  }
+
+  const resize = () => {
+    const width = container.clientWidth || 160;
+    const height = container.clientHeight || 160;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  resize();
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(container);
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const clock = new THREE.Clock();
+  let speaking = false;
+  let frame = 0;
+
+  const render = () => {
+    const time = clock.getElapsedTime();
+    if (!reduced) {
+      figure.position.y = Math.sin(time * 1.4) * 0.03;
+      figure.rotation.y = Math.sin(time * 0.4) * 0.15;
+      mouth.scale.y = speaking ? 0.4 + Math.abs(Math.sin(time * 8)) * 0.5 : 0.4;
+    }
+    renderer.render(scene, camera);
+    frame = requestAnimationFrame(render);
+  };
+  render();
+
+  return {
+    setSpeaking(value) {
+      speaking = Boolean(value);
+    },
+    dispose() {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
 }

@@ -26,3 +26,9 @@
 3. Sin WASM o error → aviso + buscador BM25 estático.
 
 Nunca se cae a un LLM en servidor.
+
+## Avatar
+
+- Muñeco 3D procedural con three.js; habla mientras se escribe la respuesta.
+- Si se pasa una URL de glTF/VRM, intenta cargarla; si falla, usa el procedural.
+- Respeta `prefers-reduced-motion` y no bloquea el chat de texto.

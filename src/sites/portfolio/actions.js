@@ -1,5 +1,11 @@
-export function createActions({ documents = [], navigate = (url) => { location.href = url; } } = {}) {
-  return [
+import { createPeerAction } from '../../core/peer.js';
+
+export function createActions({
+  documents = [],
+  peerUrl = '',
+  navigate = (url) => { location.href = url; },
+} = {}) {
+  const actions = [
     {
       name: 'search_projects',
       description: 'Busca proyectos del portfolio por tema o palabra clave.',
@@ -45,4 +51,16 @@ export function createActions({ documents = [], navigate = (url) => { location.h
       run: async ({ message }) => ({ ok: true, message: String(message) }),
     },
   ];
+
+  if (peerUrl) {
+    actions.push(
+      createPeerAction({
+        peerUrl,
+        navigate,
+        description: 'Pide un acertijo a web-riddler, otra web agentificada.',
+      }),
+    );
+  }
+
+  return actions;
 }

@@ -12,16 +12,31 @@
 ## Versión concurso
 
 - Servir el sitio agentificado en `agente.agarnung.com`.
+- Segunda instancia en `riddler.agarnung.com` para la llamada entre sitios.
+- `npm run build:contest` genera `dist/portfolio/` y `dist/riddler/`.
 - CORS `Access-Control-Allow-Origin: *` solo en `agent-manifest.json`,
   `*.network.json`, `runtime/*`, `bridge/*` y `.well-known/*`.
 - HTTPS obligatorio.
 - Ejecutar `node conformance/check_site.mjs https://agente.agarnung.com/`.
+- CI en `.github/workflows/ci.yml` ejecuta `npm test` y `build:contest`.
 
 ## Caddy (ejemplo)
 
+Ver [`deploy/Caddyfile.example`](../deploy/Caddyfile.example). Resumen:
+
 ```caddyfile
 agente.agarnung.com {
-  root * /srv/portfolio-agent
+  root * /srv/portfolio-agent/dist/portfolio
+  file_server
+  header /agent-manifest.json Access-Control-Allow-Origin "*"
+  header /*.network.json Access-Control-Allow-Origin "*"
+  header /runtime/* Access-Control-Allow-Origin "*"
+  header /bridge/* Access-Control-Allow-Origin "*"
+  header /.well-known/* Access-Control-Allow-Origin "*"
+}
+
+riddler.agarnung.com {
+  root * /srv/portfolio-agent/dist/riddler
   file_server
   header /agent-manifest.json Access-Control-Allow-Origin "*"
   header /*.network.json Access-Control-Allow-Origin "*"

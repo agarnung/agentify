@@ -18,6 +18,25 @@ pregunta → BM25 → contexto → proveedor (JSON) → validar acción
         → respuesta + enlaces
 ```
 
+## Acciones entre sitios
+
+- `ask_peer` lee `agent-manifest.json` y `.network.json` del peer y abre su web
+  con `?ask=<pregunta>`.
+- Si el peer no responde, la acción devuelve `ok: false` pero abre igualmente el
+  enlace; la conversación no se rompe.
+- El peer real se ejecuta con el runtime del concurso; el núcleo solo orquesta.
+
+## Avatar
+
+- `mountAvatar` dibuja un muñeco 3D procedural con three.js (sin assets).
+- Si se pasa `url`, intenta cargar un glTF/VRM; si falla, deja el procedural.
+- Respeta `prefers-reduced-motion` y se oculta si no hay WebGL.
+
+## Sitios
+
+- El widget elige contenido con el atributo `site` (`portfolio` o `riddler`).
+- Cada sitio tiene su `content.json` y sus acciones.
+
 ## Decisiones
 
 - El modelo devuelve **JSON estricto**; no se confía en tool calling nativo.
