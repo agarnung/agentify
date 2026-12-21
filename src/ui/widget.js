@@ -231,8 +231,8 @@ export class PortfolioAgent extends HTMLElement {
         }
       }
       this.fallback = true;
-      this.status.textContent = 'sin agente local: buscador estático';
-      this.append('agent', `No pude cargar el modelo local (${lastError?.message ?? 'error'}). Te dejo la búsqueda estática.`);
+      this.status.textContent = 'sin agente local';
+      console.error('No se pudo cargar ningún modelo local', lastError);
     } finally {
       this.stopButton.disabled = true;
     }

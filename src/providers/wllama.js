@@ -11,7 +11,8 @@ export class WllamaProvider extends Provider {
   async init({ model = DEFAULT_MODEL, onProgress } = {}) {
     const { Wllama } = await import('https://esm.run/@wllama/wllama');
     this.wllama = new Wllama({ 'single-thread/wllama.wasm': WASM });
-    await this.wllama.loadModelFromUrl(model, {
+    const url = /^https?:\/\//.test(model) ? model : DEFAULT_MODEL;
+    await this.wllama.loadModelFromUrl(url, {
       n_ctx: 4096,
       progressCallback: ({ loaded, total }) => onProgress?.({ loaded, total }),
     });
