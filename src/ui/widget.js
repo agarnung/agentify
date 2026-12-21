@@ -19,8 +19,8 @@ const TEMPLATE = `
   .avatar { height: 150px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
   .avatar:empty { display: none; }
   .avatar canvas { display: block; }
-  .log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .msg { max-width: 85%; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; font-size: 14px; }
+  .log { flex: 1; overflow: auto; overflow-x: hidden; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; }
   .user { align-self: flex-end; background: #0969da; color: #fff; }
   .agent { align-self: flex-start; background: #eaeef2; color: #1f2328; }
   form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #d0d7de; }
@@ -207,22 +207,32 @@ export class PortfolioAgent extends HTMLElement {
   async ensureProvider() {
     if (this.provider || this.fallback) return;
     const selected = this.providerSelect.value;
-    const kind = selected === 'auto' ? detect() : selected;
+    const preferred = selected === 'auto' ? detect() : selected;
+    const order = preferred === 'webllm' ? ['webllm', 'wllama'] : ['wllama', 'webllm'];
     this.status.textContent = 'cargando modelo local…';
     this.stopButton.disabled = false;
+    let lastError = null;
     try {
-      this.provider = await createProvider(kind, {
-        model: this.modelInput.value.trim(),
-        onProgress: (progress) => {
-          this.status.textContent = progress?.text ?? 'cargando…';
-        },
-      });
-      if (this.fallback) return;
-      this.status.textContent = 'modelo local listo';
-    } catch {
+      for (const kind of order) {
+        try {
+          this.provider = await createProvider(kind, {
+            model: this.modelInput.value.trim(),
+            onProgress: (progress) => {
+              this.status.textContent = progress?.text ?? 'cargando…';
+            },
+          });
+          if (this.fallback) return;
+          this.status.textContent = kind === 'webllm' ? 'modelo WebGPU listo' : 'modelo WASM listo';
+          return;
+        } catch (error) {
+          lastError = error;
+          console.error(`No se pudo cargar ${kind}`, error);
+          if (this.fallback) return;
+        }
+      }
       this.fallback = true;
       this.status.textContent = 'sin agente local: buscador estático';
-      this.append('agent', 'Tu navegador no puede ejecutar el agente local. Te dejo la búsqueda estática.');
+      this.append('agent', `No pude cargar el modelo local (${lastError?.message ?? 'error'}). Te dejo la búsqueda estática.`);
     } finally {
       this.stopButton.disabled = true;
     }
