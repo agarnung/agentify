@@ -56,12 +56,18 @@ export async function mountAvatar(container, { url = '' } = {}) {
       scene.remove(figure);
       scene.add(gltf.scene);
       hasModel = true;
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const fit = maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360));
+      camera.position.set(center.x, center.y, center.z + fit * 1.6);
+      camera.lookAt(center);
       if (gltf.animations?.length) {
         mixer = new THREE.AnimationMixer(gltf.scene);
         for (const clip of gltf.animations) clips[clip.name] = mixer.clipAction(clip);
         current = clips.Idle ?? clips[gltf.animations[0].name] ?? null;
       }
-      camera.position.set(0, 1.2, 3.4);
     } catch {
       // Si el modelo no carga, se queda el muñeco procedural.
     }

@@ -7,7 +7,8 @@ import { mountAvatar } from './avatar.js';
 const TEMPLATE = `
 <style>
   :host { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; font-family: system-ui, sans-serif; }
-  .launcher { width: 56px; height: 56px; border-radius: 50%; border: 0; background: #0969da; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+  .launcher { position: relative; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #0969da; color: #fff; font-size: 26px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+  .launcher .bubble { position: absolute; top: -3px; right: -3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #0969da; font-size: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
   .launcher:focus-visible { outline: 3px solid #1f883d; outline-offset: 2px; }
   .panel { position: fixed; right: 20px; bottom: 88px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #d0d7de; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
   .panel[hidden] { display: none; }
@@ -15,7 +16,7 @@ const TEMPLATE = `
   h2 { font-size: 14px; margin: 0; flex: 1; }
   .status { font-size: 11px; color: #57606a; }
   .close { border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: #57606a; }
-  .avatar { height: 110px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+  .avatar { height: 150px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
   .avatar:empty { display: none; }
   .avatar canvas { display: block; }
   .log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -39,7 +40,8 @@ const TEMPLATE = `
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <button class="launcher" data-launcher aria-label="Abrir agente" aria-expanded="false" aria-controls="portfolio-agent-panel">
-  <span aria-hidden="true">💬</span>
+  <span aria-hidden="true">🤖</span>
+  <span class="bubble" aria-hidden="true">💬</span>
 </button>
 <section class="panel" data-panel id="portfolio-agent-panel" role="dialog" aria-modal="false" aria-label="Agente del portfolio" hidden>
   <header>
