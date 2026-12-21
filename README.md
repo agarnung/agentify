@@ -44,7 +44,7 @@ Demo: `/` (portfolio). The widget picks its content with the `site` attribute.
 ## Principles
 
 1. `src/core` mentions nothing about the contest or this portfolio.
-2. The contest version lives in the `concurso` branch, not here.
+2. The contest version lives in the `open-agentic-web` branch, not here.
 3. The visitor runs a local model; the site never infers or pays.
 4. No secrets, no telemetry, no inference on the server.
 5. No APIs and no keys: local LLM in the browser with graceful fallback.
@@ -52,7 +52,7 @@ Demo: `/` (portfolio). The widget picks its content with the `site` attribute.
 ## Versions
 
 - **`main` (mine, functional):** local LLM in the browser (WebGPU/WASM), no APIs.
-- **`concurso` (contest):** spec-compliant site with BYOK, adapter and cross-site calls.
+- **`open-agentic-web` (Open Agentic Web):** spec-compliant site with BYOK, adapter and cross-site calls.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
 [`docs/LOCAL-LLM.md`](docs/LOCAL-LLM.md).

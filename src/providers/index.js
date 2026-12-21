@@ -19,7 +19,7 @@ export async function createProvider(kind, options = {}) {
   }
 
   if (kind === 'byok') {
-    throw new Error('BYOK solo existe en la rama concurso');
+    throw new Error('BYOK solo existe en la rama open-agentic-web');
   }
 
   throw new Error(`Proveedor no soportado: ${kind}`);
