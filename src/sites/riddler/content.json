@@ -1,0 +1,20 @@
+{
+  "site": "riddler",
+  "origin": "https://web-riddler.vercel.app",
+  "documents": [
+    {
+      "id": "acertijo-hoy",
+      "title": "Acertijo del día",
+      "url": "https://web-riddler.vercel.app/",
+      "text": "Acertijo diario determinista por fecha, con pista y solución. Hay 366 acertijos en español e inglés.",
+      "tags": ["juego", "acertijos", "diario"]
+    },
+    {
+      "id": "como-jugar",
+      "title": "Cómo jugar",
+      "url": "https://web-riddler.vercel.app/",
+      "text": "Escribe una respuesta, pide una pista o muestra la solución. La cercanía se calcula con embeddings o con un fallback local.",
+      "tags": ["juego", "ayuda", "reglas"]
+    }
+  ]
+}
