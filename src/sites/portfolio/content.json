@@ -1,0 +1,69 @@
+{
+  "site": "portfolio",
+  "origin": "https://agarnung.github.io",
+  "documents": [
+    {
+      "id": "web-riddler",
+      "title": "web-riddler",
+      "url": "https://agarnung.github.io/_site/projects/web-riddler.html",
+      "text": "Juego web diario de acertijos en español e inglés, con 366 acertijos, pista y solución. Desplegado en Vercel.",
+      "tags": ["juego", "web", "acertijos", "llm"]
+    },
+    {
+      "id": "agentic-riddler",
+      "title": "Agentic Riddler",
+      "url": "https://agarnung.github.io/_site/projects/agentic-riddler.html",
+      "text": "Versión agéntica del juego de acertijos, con agentes que generan y validan preguntas.",
+      "tags": ["juego", "agentes", "web"]
+    },
+    {
+      "id": "irpf-declaration",
+      "title": "Declaración IRPF",
+      "url": "https://agarnung.github.io/_site/projects/irpf-declaration.html",
+      "text": "Herramienta para preparar la declaración de la renta española a partir de operaciones de bolsa, con FIFO y tipos del BCE.",
+      "tags": ["irpf", "impuestos", "finanzas"]
+    },
+    {
+      "id": "vocappulary",
+      "title": "Vocappulary",
+      "url": "https://agarnung.github.io/_site/projects/vocappulary.html",
+      "text": "Aplicación para practicar vocabulario inglés-español con repetición espaciada.",
+      "tags": ["idiomas", "educación", "vocabulario"]
+    },
+    {
+      "id": "hydra-music-recorder",
+      "title": "hydra-music-recorder",
+      "url": "https://agarnung.github.io/_site/projects/hydra-music-recorder.html",
+      "text": "Herramienta para grabar y analizar música en directo con visuales reactivos.",
+      "tags": ["música", "audio", "herramientas"]
+    },
+    {
+      "id": "image-denoising",
+      "title": "image-denoising-taxonomy",
+      "url": "https://agarnung.github.io/_site/projects/image-denoising-taxonomy.html",
+      "text": "Taxonomía y experimentos de eliminación de ruido en imágenes con visión por computador y aprendizaje profundo.",
+      "tags": ["visión", "imágenes", "denoising", "investigación"]
+    },
+    {
+      "id": "citeweave",
+      "title": "CiteWeave",
+      "url": "https://agarnung.github.io/_site/projects/citeweave.html",
+      "text": "Herramienta para explorar y relacionar citas y publicaciones científicas con grafos de conocimiento.",
+      "tags": ["papers", "grafos", "investigación"]
+    },
+    {
+      "id": "memory-place",
+      "title": "Memory Place",
+      "url": "https://agarnung.github.io/_site/projects/memory-place.html",
+      "text": "Espacio de reminiscencia en realidad aumentada para personas mayores con Alzheimer y sus cuidadores.",
+      "tags": ["realidad aumentada", "salud", "memoria"]
+    },
+    {
+      "id": "qnx-robot-arm-control",
+      "title": "QNX Robot Arm Control",
+      "url": "https://agarnung.github.io/_site/projects/qnx-robot-arm-control.html",
+      "text": "Control de un brazo robot con visión por computador sobre QNX, con benchmark de latencia.",
+      "tags": ["robótica", "qnx", "visión"]
+    }
+  ]
+}
