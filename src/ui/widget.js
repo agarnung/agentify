@@ -1,4 +1,4 @@
-import { buildIndex, search } from '../core/bm25.js';
+import { buildIndex } from '../core/bm25.js';
 import { createRegistry } from '../core/actions.js';
 import { runAgent } from '../core/agent.js';
 import { detect, createProvider } from '../providers/index.js';
@@ -246,12 +246,13 @@ export class PortfolioAgent extends HTMLElement {
     await this.ensureProvider();
 
     if (this.fallback) {
-      const results = search(this.index, question, { limit: 3 });
-      if (results.length === 0) {
-        this.append('agent', `No encontré nada para "${question}". Mira todos los proyectos: https://agarnung.github.io/projects/`);
-      } else {
-        this.append('agent', results.map(({ doc }) => `• ${doc.title}: ${doc.url}`).join('\n'));
-      }
+      this.append(
+        'agent',
+        'No pude cargar el modelo local en este navegador. Puedes seguir a mano:\n' +
+        '• Proyectos: https://agarnung.github.io/projects/\n' +
+        '• Sobre mí: https://agarnung.github.io/about/\n' +
+        'Para el agente, prueba Chrome o Edge con WebGPU.',
+      );
       return;
     }
 
