@@ -55,6 +55,11 @@ SITE_DIR=../agarnung.github.io npm run build:content
 - No hace crawl en runtime: sin CORS, sin latencia y sin indexar páginas privadas.
 - No hay respuestas hardcodeadas: el agente responde solo con este contenido.
 
+- Ejecútalo desde la **raíz del repo `agentify`**, no desde `scripts/`.
+- En el droplet **no hace falta**: el `content.json` generado ya está en el repo.
+- Si el repo del portfolio está en otra ruta, pasa `SITE_DIR` absoluto:
+  `SITE_DIR=/ruta/a/agarnung.github.io npm run build:content`.
+
 ## Principles
 
 1. `src/core` mentions nothing about the contest or this portfolio.
