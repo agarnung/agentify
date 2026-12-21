@@ -6,52 +6,68 @@ import { mountAvatar } from './avatar.js';
 
 const TEMPLATE = `
 <style>
-  :host { display: block; font-family: system-ui, sans-serif; max-width: 720px; }
-  .box { border: 1px solid #d0d7de; border-radius: 12px; overflow: hidden; background: #fff; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
-  h2 { font-size: 14px; margin: 0; }
-  .status { font-size: 12px; color: #57606a; }
-  .avatar { height: 140px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+  :host { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; font-family: system-ui, sans-serif; }
+  .launcher { width: 56px; height: 56px; border-radius: 50%; border: 0; background: #0969da; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+  .launcher:focus-visible { outline: 3px solid #1f883d; outline-offset: 2px; }
+  .panel { position: fixed; right: 20px; bottom: 88px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #d0d7de; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .panel[hidden] { display: none; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+  h2 { font-size: 14px; margin: 0; flex: 1; }
+  .status { font-size: 11px; color: #57606a; }
+  .close { border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: #57606a; }
+  .avatar { height: 110px; display: flex; justify-content: center; align-items: center; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
   .avatar:empty { display: none; }
   .avatar canvas { display: block; }
-  .log { height: 260px; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .msg { max-width: 85%; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; font-size: 14px; }
   .user { align-self: flex-end; background: #0969da; color: #fff; }
   .agent { align-self: flex-start; background: #eaeef2; color: #1f2328; }
-  form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #d0d7de; }
-  input[type=text] { flex: 1; padding: 8px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px; }
-  button { padding: 8px 12px; border: 0; border-radius: 8px; background: #1f883d; color: #fff; font-size: 14px; cursor: pointer; }
+  form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #d0d7de; }
+  input[type=text] { flex: 1; min-width: 0; padding: 8px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px; }
+  button.send { padding: 8px 12px; border: 0; border-radius: 8px; background: #1f883d; color: #fff; font-size: 14px; cursor: pointer; }
+  button.stop { padding: 8px 10px; border: 0; border-radius: 8px; background: #cf222e; color: #fff; font-size: 13px; cursor: pointer; }
   button:disabled { opacity: .6; cursor: default; }
-  button[data-stop] { background: #cf222e; }
-  .settings { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid #d0d7de; font-size: 12px; }
-  .settings label { display: flex; gap: 4px; align-items: center; }
-  .settings input, .settings select { font-size: 12px; padding: 4px; }
-  .hidden { display: none; }
+  details.settings { border-top: 1px solid #d0d7de; padding: 8px 10px; font-size: 12px; }
+  details.settings summary { cursor: pointer; color: #57606a; }
+  details.settings .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  details.settings label { display: flex; gap: 4px; align-items: center; }
+  details.settings input, details.settings select { font-size: 12px; padding: 4px; }
+  @media (max-width: 480px) {
+    :host { right: 16px; bottom: 16px; }
+    .panel { right: 8px; left: 8px; bottom: 80px; width: auto; height: min(70vh, 560px); }
+  }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<div class="box">
+<button class="launcher" data-launcher aria-label="Abrir agente" aria-expanded="false" aria-controls="portfolio-agent-panel">
+  <span aria-hidden="true">💬</span>
+</button>
+<section class="panel" data-panel id="portfolio-agent-panel" role="dialog" aria-modal="false" aria-label="Agente del portfolio" hidden>
   <header>
     <h2 data-title>Agente del portfolio</h2>
     <span class="status" data-status role="status">cargando…</span>
+    <button class="close" data-close aria-label="Cerrar">×</button>
   </header>
   <div class="avatar" data-avatar aria-hidden="true"></div>
   <div class="log" data-log role="log" aria-live="polite"></div>
   <form data-form>
     <input type="text" data-input aria-label="Pregunta" placeholder="Pregunta por mis proyectos…" autocomplete="off" enterkeyhint="send" inputmode="text" />
-    <button type="submit" data-send>Enviar</button>
-    <button type="button" data-stop disabled>Detener</button>
+    <button class="send" type="submit" data-send>Enviar</button>
+    <button class="stop" type="button" data-stop disabled>Detener</button>
   </form>
-  <div class="settings">
-    <label>Proveedor
-      <select data-provider aria-label="Proveedor">
-        <option value="auto">auto</option>
-        <option value="webllm">WebGPU</option>
-        <option value="wllama">WASM</option>
-      </select>
-    </label>
-    <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="26" /></label>
-  </div>
-</div>
+  <details class="settings">
+    <summary>Ajustes</summary>
+    <div class="row">
+      <label>Proveedor
+        <select data-provider aria-label="Proveedor">
+          <option value="auto">auto</option>
+          <option value="webllm">WebGPU</option>
+          <option value="wllama">WASM</option>
+        </select>
+      </label>
+      <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="24" /></label>
+    </div>
+  </details>
+</section>
 `;
 
 export class PortfolioAgent extends HTMLElement {
@@ -60,6 +76,8 @@ export class PortfolioAgent extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = TEMPLATE;
     this.site = this.getAttribute('site') ?? 'portfolio';
+    this.panel = root.querySelector('[data-panel]');
+    this.launcher = root.querySelector('[data-launcher]');
     this.log = root.querySelector('[data-log]');
     this.status = root.querySelector('[data-status]');
     this.form = root.querySelector('[data-form]');
@@ -71,23 +89,60 @@ export class PortfolioAgent extends HTMLElement {
     this.avatarEl = root.querySelector('[data-avatar]');
     this.provider = null;
     this.fallback = false;
+    this.open = false;
+    this.ready = null;
+    this.avatarStarted = false;
 
     if (this.site === 'riddler') {
       root.querySelector('[data-title]').textContent = 'Agente de web-riddler';
       this.input.placeholder = 'Pídele un acertijo…';
     }
 
-    this.ready = this.load();
-    this.avatarReady = mountAvatar(this.avatarEl).then((avatar) => {
-      this.avatar = avatar;
-      if (!avatar) this.avatarEl.hidden = true;
+    this.launcher.addEventListener('click', () => this.toggle());
+    root.querySelector('[data-close]').addEventListener('click', () => this.close());
+    this.panel.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') this.close();
     });
-
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
       this.ask(this.input.value.trim());
     });
     this.stopButton.addEventListener('click', () => this.stop());
+  }
+
+  toggle() {
+    if (this.open) this.close();
+    else this.show();
+  }
+
+  show() {
+    this.open = true;
+    this.panel.hidden = false;
+    this.launcher.setAttribute('aria-expanded', 'true');
+    this.ensureLoaded();
+    this.input.focus();
+  }
+
+  close() {
+    this.open = false;
+    this.panel.hidden = true;
+    this.launcher.setAttribute('aria-expanded', 'false');
+    this.launcher.focus();
+  }
+
+  ensureLoaded() {
+    this.ready ??= this.load();
+    this.ensureAvatar();
+    return this.ready;
+  }
+
+  ensureAvatar() {
+    if (this.avatarStarted) return;
+    this.avatarStarted = true;
+    mountAvatar(this.avatarEl).then((avatar) => {
+      this.avatar = avatar;
+      if (!avatar) this.avatarEl.hidden = true;
+    });
   }
 
   async load() {
@@ -177,7 +232,7 @@ export class PortfolioAgent extends HTMLElement {
 
   async ask(question) {
     if (!question) return;
-    await this.ready;
+    await this.ensureLoaded();
     this.append('user', question);
     this.input.value = '';
     await this.ensureProvider();

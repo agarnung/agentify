@@ -3,8 +3,9 @@
 Agentify any website: a neutral core plus a local in-browser LLM. No APIs and no
 keys on the server.
 
-> Demo: `npm run serve` and open <http://localhost:8080>. The model runs in your
-> browser; the server only serves static files.
+> Demo: `npm run serve` and open <http://localhost:8080>. A floating chat
+> popup appears bottom-right; the model runs in your browser and the server only
+> serves static files.
 
 ## What it does
 
@@ -39,7 +40,7 @@ npm test              # BM25, schema, actions, agent loop, peer calls
 npm run serve         # static server with CORS on :8080
 ```
 
-Demo: `/` (portfolio). The widget picks its content with the `site` attribute.
+Demo: `/` (portfolio). The widget is a floating popup and picks its content with the `site` attribute.
 
 ## Principles
 
