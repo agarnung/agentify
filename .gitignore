@@ -1,4 +1,16 @@
 node_modules/
 dist/
+coverage/
+.nyc_output/
 .DS_Store
 *.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+.vscode/
+.idea/
+TODO.md
+agentic/
