@@ -14,3 +14,5 @@ coverage/
 .idea/
 TODO.md
 agentic/
+
+deploy/Caddyfile

@@ -63,8 +63,9 @@ MIT.
 
 ## Seguridad de tu versión
 
-- **CORS con allowlist**: `deploy/Caddyfile` solo permite
-  `https://agarnung.github.io`; otros sitios no pueden importar el widget.
+- **CORS con allowlist**: `deploy/Caddyfile.example` solo permite tu origen;
+  otros sitios no pueden importar el widget. El `deploy/Caddyfile` real es local y
+  no se versiona.
 - **Cloudflare Access** delante de `agente.agarnung.com` si quieres que solo tú
   entres; es la única protección real.
 - **Token en el cliente no es seguridad**: cualquiera puede leer el JS y saltárselo.
