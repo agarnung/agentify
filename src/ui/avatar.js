@@ -42,6 +42,11 @@ export async function mountAvatar(container, { url = '' } = {}) {
   figure.add(head, body, eyeLeft, eyeRight, mouth);
   scene.add(figure);
 
+  let mixer = null;
+  const clips = {};
+  let current = null;
+  let hasModel = false;
+
   if (url) {
     try {
       const { GLTFLoader } = await import('https://esm.run/three/examples/jsm/loaders/GLTFLoader.js');
@@ -50,6 +55,13 @@ export async function mountAvatar(container, { url = '' } = {}) {
       });
       scene.remove(figure);
       scene.add(gltf.scene);
+      hasModel = true;
+      if (gltf.animations?.length) {
+        mixer = new THREE.AnimationMixer(gltf.scene);
+        for (const clip of gltf.animations) clips[clip.name] = mixer.clipAction(clip);
+        current = clips.Idle ?? clips[gltf.animations[0].name] ?? null;
+      }
+      camera.position.set(0, 1.2, 3.4);
     } catch {
       // Si el modelo no carga, se queda el muñeco procedural.
     }
@@ -72,12 +84,28 @@ export async function mountAvatar(container, { url = '' } = {}) {
   let speaking = false;
   let frame = 0;
 
+  if (!reduced) current?.reset().play();
+
+  const playOnce = (name) => {
+    const action = clips[name];
+    if (!action) return false;
+    action.reset();
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.fadeIn(0.2).play();
+    return true;
+  };
+
   const render = () => {
-    const time = clock.getElapsedTime();
+    const delta = clock.getDelta();
+    const time = clock.elapsedTime;
     if (!reduced) {
-      figure.position.y = Math.sin(time * 1.4) * 0.03;
-      figure.rotation.y = Math.sin(time * 0.4) * 0.15;
-      mouth.scale.y = speaking ? 0.4 + Math.abs(Math.sin(time * 8)) * 0.5 : 0.4;
+      if (mixer) mixer.update(delta);
+      if (!hasModel) {
+        figure.position.y = Math.sin(time * 1.4) * 0.03;
+        figure.rotation.y = Math.sin(time * 0.4) * 0.15;
+        mouth.scale.y = speaking ? 0.4 + Math.abs(Math.sin(time * 8)) * 0.5 : 0.4;
+      }
     }
     renderer.render(scene, camera);
     frame = requestAnimationFrame(render);
@@ -86,11 +114,21 @@ export async function mountAvatar(container, { url = '' } = {}) {
 
   return {
     setSpeaking(value) {
-      speaking = Boolean(value);
+      const next = Boolean(value);
+      if (next === speaking) return;
+      speaking = next;
+      if (mixer && (clips.Wave || clips.ThumbsUp)) {
+        if (speaking) {
+          playOnce(clips.Wave ? 'Wave' : 'ThumbsUp');
+        } else {
+          current?.reset().fadeIn(0.2).play();
+        }
+      }
     },
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      mixer?.stopAllAction();
       renderer.dispose();
       renderer.domElement.remove();
     },

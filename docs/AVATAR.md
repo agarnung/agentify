@@ -44,6 +44,22 @@ Para un humanoide, VRM + `@pixiv/three-vrm`; para un robot, GLB normal basta.
 - Cuando tengas el GLB, pásalo con `avatar="https://.../robot.glb"` o
   `agent_avatar` en `_config.yml`; no hay que tocar el código.
 
+## Modelos open source usables por defecto
+
+- **RobotExpressive.glb** (Three.js): **CC0**, robot low-poly de 464 KB, con
+  animaciones (`Idle`, `Walking`, `Running`, `Dance`, `Wave`, `ThumbsUp`, …) y
+  morph targets faciales. Es el **default recomendado**:
+  `https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb`.
+- **Quaternius Animated Robot Pack**: gratis para uso comercial y sin crédito
+  (QAL), pero **no** permite redistribuir el asset suelto; úsalo dentro del
+  producto, no como pack.
+- **Kenney Robot Kit**: **CC0**, pero estático (sin rig ni animaciones).
+- **BrainStem** (Khronos): robot con animaciones, pero **EULA de Poser**, no open
+  source.
+- **Poly Pizza / Sketchfab**: gratis, pero **revisa la licencia de cada modelo**;
+  filtra por CC0.
+- **Mixamo**: animaciones listas, pero bajo términos de Adobe; comprueba el uso.
+
 ## Config en agarnung.github.io
 
 ```yaml
