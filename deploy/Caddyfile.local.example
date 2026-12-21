@@ -1,0 +1,22 @@
+# Caddy para tu versión del portfolio (privada o restringida).
+# Solo tu origen puede importar el módulo del agente.
+# Para privacidad real, pon Cloudflare Access delante del dominio.
+
+agente.agarnung.com {
+	root * /srv/portfolio-agent
+	file_server
+	encode zstd gzip
+
+	# Allowlist: solo el portfolio puede leer el widget por CORS.
+	header {
+		Access-Control-Allow-Origin "https://agarnung.github.io"
+		Vary "Origin"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://esm.run https://cdn.jsdelivr.net; connect-src 'self' https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"
+	}
+
+	@options method OPTIONS
+	respond @options 204
+}

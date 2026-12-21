@@ -62,3 +62,14 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
 ## License
 
 MIT.
+
+## Seguridad de tu versión
+
+- **CORS con allowlist**: `deploy/Caddyfile.local.example` solo permite
+  `https://agarnung.github.io`; otros sitios no pueden importar el widget.
+- **Cloudflare Access** delante de `agente.agarnung.com` si quieres que solo tú
+  entres; es la única protección real.
+- **Token en el cliente no es seguridad**: cualquiera puede leer el JS y saltárselo.
+- **Datos privados** en el servidor o en acciones autenticadas/MCP, nunca en las
+  instrucciones públicas.
+- La versión del reto (`open-agentic-web`) debe seguir siendo pública con CORS `*`.
