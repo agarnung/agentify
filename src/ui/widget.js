@@ -72,7 +72,7 @@ const TEMPLATE = `
           <option value="wllama">WASM</option>
         </select>
       </label>
-      <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC" size="24" /></label>
+      <label>Modelo <input type="text" data-model aria-label="Modelo" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" size="24" /></label>
     </div>
   </details>
   <details class="help" data-help hidden>

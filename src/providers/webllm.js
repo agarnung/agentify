@@ -5,7 +5,7 @@ export class WebLLMProvider extends Provider {
   engine = null;
 
   async init({
-    model = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC',
+    model = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC',
     onProgress,
   } = {}) {
     const { CreateMLCEngine } = await import('https://esm.run/@mlc-ai/web-llm');
