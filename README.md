@@ -13,8 +13,6 @@ keys on the server.
 - Answers only from the recovered fragments and links to the project.
 - Runs site actions with `read`, `write` or `irreversible` effects; irreversible
   ones ask the visitor first.
-- Calls another agentified site by URL (`ask_peer`) and degrades to a deep link if
-  the peer is not reachable.
 - Shows a procedural 3D avatar that speaks while the answer is typed out; the chat
   panel is always available.
 - **Version mine:** LLM in the browser with WebGPU (WebLLM) and `wllama` as a WASM

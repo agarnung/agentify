@@ -158,12 +158,7 @@ export class PortfolioAgent extends HTMLElement {
         this.registry = createRegistry(createActions({ riddles: data.riddles ?? [] }));
       } else {
         const { createActions } = await import('../sites/portfolio/actions.js');
-        this.registry = createRegistry(
-          createActions({
-            documents: this.documents,
-            peerUrl: 'https://web-riddler.vercel.app',
-          }),
-        );
+        this.registry = createRegistry(createActions({ documents: this.documents }));
       }
       this.status.textContent = 'listo';
     } catch {
