@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentify any website: neutral core + local in-browser LLM + Open Agentic Web adapter.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node serve.mjs",
+    "build:contest": "node adapters/agentic-web/build.mjs"
+  }
+}
