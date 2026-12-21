@@ -1,4 +1,4 @@
-# portfolio-agent
+# agentify
 
 Agentify any website: a neutral core plus a local in-browser LLM. No APIs and no
 keys on the server.

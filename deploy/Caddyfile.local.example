@@ -3,7 +3,7 @@
 # Para privacidad real, pon Cloudflare Access delante del dominio.
 
 agente.agarnung.com {
-	root * /srv/portfolio-agent
+	root * /srv/agentify
 	file_server
 	encode zstd gzip
 
