@@ -1,5 +1,5 @@
-export function detect() {
-  if (globalThis.navigator?.gpu) return 'webllm';
+export function detect(nav = globalThis.navigator) {
+  if (nav?.gpu) return 'webllm';
   return 'wllama';
 }
 

@@ -22,6 +22,7 @@ const TEMPLATE = `
   input[type=text] { flex: 1; padding: 8px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 14px; }
   button { padding: 8px 12px; border: 0; border-radius: 8px; background: #1f883d; color: #fff; font-size: 14px; cursor: pointer; }
   button:disabled { opacity: .6; cursor: default; }
+  button[data-stop] { background: #cf222e; }
   .settings { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid #d0d7de; font-size: 12px; }
   .settings label { display: flex; gap: 4px; align-items: center; }
   .settings input, .settings select { font-size: 12px; padding: 4px; }
@@ -36,8 +37,9 @@ const TEMPLATE = `
   <div class="avatar" data-avatar aria-hidden="true"></div>
   <div class="log" data-log role="log" aria-live="polite"></div>
   <form data-form>
-    <input type="text" data-input aria-label="Pregunta" placeholder="Pregunta por mis proyectos…" autocomplete="off" />
+    <input type="text" data-input aria-label="Pregunta" placeholder="Pregunta por mis proyectos…" autocomplete="off" enterkeyhint="send" inputmode="text" />
     <button type="submit" data-send>Enviar</button>
+    <button type="button" data-stop disabled>Detener</button>
   </form>
   <div class="settings">
     <label>Proveedor
@@ -63,6 +65,7 @@ export class PortfolioAgent extends HTMLElement {
     this.form = root.querySelector('[data-form]');
     this.input = root.querySelector('[data-input]');
     this.send = root.querySelector('[data-send]');
+    this.stopButton = root.querySelector('[data-stop]');
     this.providerSelect = root.querySelector('[data-provider]');
     this.modelInput = root.querySelector('[data-model]');
     this.avatarEl = root.querySelector('[data-avatar]');
@@ -84,6 +87,7 @@ export class PortfolioAgent extends HTMLElement {
       event.preventDefault();
       this.ask(this.input.value.trim());
     });
+    this.stopButton.addEventListener('click', () => this.stop());
   }
 
   async load() {
@@ -137,11 +141,22 @@ export class PortfolioAgent extends HTMLElement {
     }
   }
 
+  stop() {
+    this.provider?.unload?.();
+    this.provider = null;
+    this.fallback = true;
+    this.status.textContent = 'detenido';
+    this.send.disabled = false;
+    this.stopButton.disabled = true;
+    this.log.setAttribute('aria-busy', 'false');
+  }
+
   async ensureProvider() {
     if (this.provider || this.fallback) return;
     const selected = this.providerSelect.value;
     const kind = selected === 'auto' ? detect() : selected;
     this.status.textContent = 'cargando modelo local…';
+    this.stopButton.disabled = false;
     try {
       this.provider = await createProvider(kind, {
         model: this.modelInput.value.trim(),
@@ -149,11 +164,14 @@ export class PortfolioAgent extends HTMLElement {
           this.status.textContent = progress?.text ?? 'cargando…';
         },
       });
+      if (this.fallback) return;
       this.status.textContent = 'modelo local listo';
     } catch {
       this.fallback = true;
       this.status.textContent = 'sin agente local: buscador estático';
       this.append('agent', 'Tu navegador no puede ejecutar el agente local. Te dejo la búsqueda estática.');
+    } finally {
+      this.stopButton.disabled = true;
     }
   }
 
@@ -171,6 +189,8 @@ export class PortfolioAgent extends HTMLElement {
     }
 
     this.send.disabled = true;
+    this.stopButton.disabled = false;
+    this.log.setAttribute('aria-busy', 'true');
     const bubble = this.append('agent', '…');
     try {
       const result = await runAgent({
@@ -187,6 +207,8 @@ export class PortfolioAgent extends HTMLElement {
       bubble.textContent = `Error: ${error.message}`;
     } finally {
       this.send.disabled = false;
+      this.stopButton.disabled = true;
+      this.log.setAttribute('aria-busy', 'false');
       this.log.scrollTop = this.log.scrollHeight;
     }
   }
